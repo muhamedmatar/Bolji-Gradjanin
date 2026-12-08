@@ -1,0 +1,155 @@
+{
+  "checkedDate": "2026-11-24",
+  "intro": "U BiH ne dobija svako isti skup glasačkih listića. Zavisi od mjesta prebivališta, a u Brčko distriktu i od entitetskog državljanstva upisanog u birački spisak. Odabir ispod služi samo da prikaže opće pravilo; ne unosite JMB niti druge lične podatke.",
+  "electionTypes": [
+    {
+      "title": "Opći izbori",
+      "summary": "Biraju se državni i entitetski predstavnici, a u Federaciji BiH i predstavnici kantonalnih skupština. Redovni izborni ciklus je četverogodišnji; CIK raspisuje konkretne izbore i objavljuje aktuelna pravila.",
+      "lastCycle": "Posljednji opći izbori održani su 4. oktobra 2026.",
+      "sourceIds": ["general", "law"]
+    },
+    {
+      "title": "Lokalni izbori",
+      "summary": "Lokalni izbori održavaju se u FBiH, RS-u i Brčko distriktu. Građani neposredno biraju lokalna predstavnička tijela, a načelnike i gradonačelnike tamo gdje zakon predviđa neposredan izbor. Pojedina gradska tijela i funkcije biraju se posredno.",
+      "lastCycle": "Posljednji lokalni izbori održani su 6. oktobra 2024.",
+      "sourceIds": ["local", "law"]
+    }
+  ],
+  "hierarchy": [
+    {
+      "title": "Država BiH",
+      "text": "Predsjedništvo BiH i Predstavnički dom Parlamentarne skupštine BiH biraju se neposredno. Dom naroda Parlamentarne skupštine formira se posredno nakon izbora."
+    },
+    {
+      "title": "Entiteti",
+      "text": "U FBiH se neposredno bira Predstavnički dom Parlamenta FBiH. U RS se neposredno biraju Narodna skupština i predsjednik RS."
+    },
+    {
+      "title": "Kantoni — samo u FBiH",
+      "text": "Svaki od deset kantona ima svoju skupštinu, koja se bira na općim izborima. Skupštine kantona učestvuju u posrednom izboru Doma naroda Parlamenta FBiH."
+    },
+    {
+      "title": "Općine, gradovi i Brčko distrikt",
+      "text": "Na lokalnim izborima biraju se općinska/gradska vijeća ili skupštine općina/gradova, uz posebna pravila za pojedine gradove. U Brčko distriktu neposredno se bira Skupština distrikta."
+    }
+  ],
+  "regions": {
+    "fbih": {
+      "title": "Federacija BiH",
+      "summary": "Za opće izbore dobijaš listiće za državne nivoe, nivo Federacije i skupštinu svog kantona.",
+      "general": [
+        "Predsjedništvo BiH: biraš jednog kandidata — za bošnjačkog ili hrvatskog člana; ne glasaš za oba.",
+        "Predstavnički dom Parlamentarne skupštine BiH: biraš predstavnike iz izborne jedinice u FBiH.",
+        "Predstavnički dom Parlamenta FBiH.",
+        "Skupština kantona: {{canton}}."
+      ],
+      "local": [
+        "U općini ili gradu bira se općinsko/gradsko vijeće; u općinama se neposredno bira i načelnik, a u gradovima gradonačelnik kada zakon predviđa neposredan izbor.",
+        "Posebnost: gradonačelnika Grada Sarajeva bira Gradsko vijeće; gradsko vijeće se formira posredno iz izabranih općinskih vijećnika. U Mostaru se bira Gradsko vijeće, a gradonačelnika zatim bira to vijeće."
+      ],
+      "generalSourceIds": ["general", "law"],
+      "localSourceIds": ["local", "law", "sarajevo"]
+    },
+    "rs": {
+      "title": "Republika Srpska",
+      "summary": "Za opće izbore dobijaš listiće za državne nivoe i institucije Republike Srpske.",
+      "general": [
+        "Predsjedništvo BiH: biraš kandidata koji se kandiduje za srpskog člana.",
+        "Predstavnički dom Parlamentarne skupštine BiH: biraš predstavnike iz izborne jedinice u RS.",
+        "Narodna skupština Republike Srpske.",
+        "Predsjednik i potpredsjednici Republike Srpske, prema pravilima CIK-a za konkretne izbore."
+      ],
+      "local": [
+        "U općini ili gradu bira se skupština općine/grada i, gdje je predviđeno, neposredno načelnik/gradonačelnik.",
+        "U Istočnom Sarajevu gradonačelnik se bira neposredno, dok se gradska skupština formira posredno iz skupština općina. Provjeri pravila za svoju lokalnu jedinicu i naredni izborni ciklus."
+      ],
+      "generalSourceIds": ["general", "law"],
+      "localSourceIds": ["local", "law"]
+    },
+    "brcko": {
+      "title": "Brčko distrikt BiH",
+      "summary": "Brčko nije entitet ni kanton. Na lokalnim izborima neposredno biraš Skupštinu Brčko distrikta. Na općim izborima kombinacija listića zavisi i od entitetskog državljanstva evidentiranog u biračkom spisku.",
+      "generalByCitizenship": {
+        "fbih": [
+          "Predsjedništvo BiH: jedan kandidat iz izbornog dijela FBiH — bošnjački ili hrvatski član.",
+          "Predstavnički dom Parlamentarne skupštine BiH, prema entitetskom državljanstvu FBiH.",
+          "Predstavnički dom Parlamenta FBiH. Birači iz Brčkog ne glasaju za skupštinu kantona."
+        ],
+        "rs": [
+          "Predsjedništvo BiH: kandidat za srpskog člana.",
+          "Predstavnički dom Parlamentarne skupštine BiH, prema entitetskom državljanstvu RS.",
+          "Narodna skupština RS te predsjednik i potpredsjednici RS."
+        ]
+      },
+      "local": [
+        "Na lokalnim izborima neposredno se bira Skupština Brčko distrikta.",
+        "Gradonačelnika Brčko distrikta ne biraju građani neposredno; bira ga Skupština distrikta nakon konstituisanja."
+      ],
+      "generalSourceIds": ["general", "law", "votingInstructions"],
+      "localSourceIds": ["local", "law", "votingInstructions"]
+    }
+  },
+  "cantons": [
+    "Unsko-sanski kanton",
+    "Posavski kanton",
+    "Tuzlanski kanton",
+    "Zeničko-dobojski kanton",
+    "Bosansko-podrinjski kanton Goražde",
+    "Srednjobosanski kanton",
+    "Hercegovačko-neretvanski kanton",
+    "Zapadnohercegovački kanton",
+    "Kanton Sarajevo",
+    "Kanton 10"
+  ],
+  "practical": [
+    {
+      "title": "Ko može glasati?",
+      "text": "U pravilu, državljanin/ka BiH koji/a je navršio/la 18 godina na dan izbora i upisan/a je u Centralni birački spisak. Za glasanje iz inostranstva važe posebna prijava i rokovi CIK-a.",
+      "sourceIds": ["law", "general"]
+    },
+    {
+      "title": "Šta ponijeti?",
+      "text": "CIK za glasanje na biračkom mjestu navodi važeću ličnu kartu BiH, vozačku dozvolu BiH ili pasoš BiH. Provjeri uputstvo za konkretne izbore prije odlaska.",
+      "sourceIds": ["general", "votingInstructions"]
+    },
+    {
+      "title": "Gdje i kako glasam?",
+      "text": "Biračko mjesto se određuje prema biračkom spisku, ne prema kantonu koji izabereš u ovom vodiču. Provjeri svoje mjesto na servisu CIK-a ili kod lokalnog Centra za birački spisak. Na biračkom mjestu slijedi uputstvo biračkog odbora i CIK-a za svaki listić.",
+      "sourceIds": ["polling", "law", "votingInstructions"]
+    }
+  ],
+  "sources": {
+    "general": {
+      "label": "CIK BiH — osnovne informacije o Općim izborima 2026.",
+      "date": "2. oktobar 2026.",
+      "url": "https://www.izbori.ba/?CategoryID=64&Id=6166&Lang=3"
+    },
+    "local": {
+      "label": "CIK BiH — Izvještaj o provođenju Lokalnih izbora 2024.",
+      "date": "juni 2025.",
+      "url": "https://www.izbori.ba/Documents/2025/09/izvjest_provodjenje_lok_iz_2024-bos.pdf"
+    },
+    "law": {
+      "label": "CIK BiH — Izborni zakon BiH, tehnički prečišćeni tekst (2024.)",
+      "date": "maj 2024.",
+      "url": "https://www.izbori.ba/Documents/documents/ZAKONI/Tehnicki_precisceni_tekst/Tehnicki_precisceni_tekst_IZ_BiH_05_2024-bos.pdf"
+    },
+    "polling": {
+      "label": "CIK BiH — provjera biračkog mjesta / registracije birača",
+      "date": "provjereno 24. novembra 2026.",
+      "url": "https://www.izbori.ba/Default.aspx?CategoryID=509&Lang=3"
+    },
+    "sarajevo": {
+      "label": "CIK BiH — kako se bira gradonačelnik Grada Sarajeva",
+      "date": "16. mart 2026.",
+      "url": "https://www.izbori.ba/?CategoryID=64&Id=5985&Lang=3"
+    },
+    "votingInstructions": {
+      "label": "CIK BiH — uputstva za glasanje na Općim izborima 2026.",
+      "date": "2026.",
+      "url": "https://www.izbori.ba/Default.aspx?CategoryID=1485&Lang=3"
+    }
+  },
+  "lastChecked": "24. novembar 2026.",
+  "projectNote": "Ovo je studentski edukativni sažetak, ručno unesen iz izvora CIK-a BiH i provjeren 24. novembra 2026. Pravila i listići se mogu mijenjati po izborima; u slučaju razlike prednost imaju važeća uputstva CIK-a i nadležne izborne komisije. Aplikacija Bolji Građanin ne prikuplja lične podatke i ne određuje biračko mjesto."
+}

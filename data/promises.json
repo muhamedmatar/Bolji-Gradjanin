@@ -1,0 +1,138 @@
+{
+  "partyComparison": {
+    "period": "2022–2026",
+    "institution": "Vijeće ministara Bosne i Hercegovine",
+    "sourceDate": "2026-09-02",
+    "sourceName": "Istinomjer — obećanja po partijama",
+    "sourceUrl": "https://istinomjer.ba/predizborna_obecanja/opci-izbori/2022-2026/vijece-ministara-bih/partije/",
+    "methodUrl": "https://istinomjer.ba/metodologija/",
+    "aggregateSourceUrl": "https://istinomjer.ba/kraj-monitoringa-ispunjenosti-obecanja-i-pocetak-kampanje-za-predstojece-izbore/",
+    "scopeNote": "Ovo poređenje obuhvata samo sedam stranaka za koje je Istinomjer pratio obećanja na nivou Vijeća ministara BiH u mandatu 2022–2026. Ne predstavlja sve stranke na izborima. Obećanja se odnose na instituciju u kojoj radi više stranaka, pa rezultat ne zavisi samo od jedne stranke.",
+    "calculationNote": "Procenat = (potpuno ispunjena + ispunjena većim dijelom) ÷ sva praćena obećanja × 100. Procenat je zaokružen na jednu decimalu. Za SDP BiH raspodjela statusa izvedena je oduzimanjem pojedinačnih raspodjela ostalih šest stranaka od ukupnih statusa za Vijeće ministara; zbog toga su izvor i zbirni obračun posebno navedeni.",
+    "parties": [
+      {
+        "name": "BH Zeleni (BHZ)",
+        "promises": 13,
+        "statuses": {
+          "fulfilled": 0,
+          "mostly": 0,
+          "partial": 4,
+          "minor": 5,
+          "unfulfilled": 4,
+          "unfounded": 0,
+          "broken": 0
+        }
+      },
+      {
+        "name": "HDZ BiH",
+        "promises": 22,
+        "statuses": {
+          "fulfilled": 1,
+          "mostly": 1,
+          "partial": 8,
+          "minor": 4,
+          "unfulfilled": 8,
+          "unfounded": 0,
+          "broken": 0
+        }
+      },
+      {
+        "name": "NiP",
+        "promises": 75,
+        "statuses": {
+          "fulfilled": 4,
+          "mostly": 3,
+          "partial": 25,
+          "minor": 13,
+          "unfulfilled": 29,
+          "unfounded": 1,
+          "broken": 0
+        }
+      },
+      {
+        "name": "Naša stranka",
+        "promises": 37,
+        "statuses": {
+          "fulfilled": 1,
+          "mostly": 1,
+          "partial": 5,
+          "minor": 7,
+          "unfulfilled": 22,
+          "unfounded": 0,
+          "broken": 1
+        }
+      },
+      {
+        "name": "SDP BiH",
+        "promises": 101,
+        "statuses": {
+          "fulfilled": 2,
+          "mostly": 7,
+          "partial": 17,
+          "minor": 22,
+          "unfulfilled": 52,
+          "unfounded": 1,
+          "broken": 0
+        },
+        "derived": true
+      },
+      {
+        "name": "SNSD",
+        "promises": 2,
+        "statuses": {
+          "fulfilled": 0,
+          "mostly": 0,
+          "partial": 0,
+          "minor": 0,
+          "unfulfilled": 2,
+          "unfounded": 0,
+          "broken": 0
+        }
+      },
+      {
+        "name": "Ujedinjena Srpska",
+        "promises": 1,
+        "statuses": {
+          "fulfilled": 0,
+          "mostly": 0,
+          "partial": 0,
+          "minor": 0,
+          "unfulfilled": 1,
+          "unfounded": 0,
+          "broken": 0
+        }
+      }
+    ],
+    "statusLabels": [
+      {
+        "key": "fulfilled",
+        "label": "Ispunjeno"
+      },
+      {
+        "key": "mostly",
+        "label": "Ispunjeno većim dijelom"
+      },
+      {
+        "key": "partial",
+        "label": "Djelimično ispunjeno"
+      },
+      {
+        "key": "minor",
+        "label": "Ispunjeno manjim dijelom"
+      },
+      {
+        "key": "unfulfilled",
+        "label": "Neispunjeno"
+      },
+      {
+        "key": "unfounded",
+        "label": "Neutemeljeno"
+      },
+      {
+        "key": "broken",
+        "label": "Prekršeno"
+      }
+    ]
+  },
+  "projectNote": "Brojevi su ručno uneseni iz izvještaja Istinomjera i provjereni 23. novembra 2026. Statusi i metodologija su ocjene Istinomjera, a ne nezavisna revizija projekta Bolji Građanin."
+}

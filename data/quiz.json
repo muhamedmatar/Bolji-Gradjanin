@@ -1,0 +1,140 @@
+{
+  "checkedDate": "2026-11-24",
+  "questions": [
+    { "text": "Država treba više ulagati u dostupno javno zdravstvo i obrazovanje, čak i kada to zahtijeva veća javna izdvajanja.", "axis": "economy", "direction": -1 },
+    { "text": "Privatna konkurencija treba imati veću ulogu u pružanju usluga, a država manju.", "axis": "economy", "direction": 1 },
+    { "text": "Veća izdvajanja za socijalnu zaštitu opravdavaju progresivnije oporezivanje viših prihoda.", "axis": "economy", "direction": -1 },
+    { "text": "Niži porezi i jednostavnija pravila za preduzeća važniji su od većeg finansiranja javnih usluga.", "axis": "economy", "direction": 1 },
+    { "text": "Radnička prava i sigurnost zaposlenja treba dodatno ojačati, čak i ako to poslodavcima smanji fleksibilnost.", "axis": "economy", "direction": -1 },
+    { "text": "Privredi bi koristilo da država smanji regulaciju i olakša pokretanje i vođenje privatnih preduzeća.", "axis": "economy", "direction": 1 },
+    { "text": "Javna ulaganja trebaju prvenstveno smanjivati razlike u kvalitetu života između regija.", "axis": "economy", "direction": -1 },
+    { "text": "Država treba ograničiti subvencije i prepustiti tržištu da odluči koja preduzeća i grane mogu opstati.", "axis": "economy", "direction": 1 },
+    { "text": "Svi građani trebaju imati jednaka prava da se kandiduju za javne funkcije, bez obzira na etničku pripadnost.", "axis": "representation", "direction": 1 },
+    { "text": "Ustavni sistem treba zadržati snažne mehanizme kolektivnog predstavljanja konstitutivnih naroda.", "axis": "representation", "direction": -1 },
+    { "text": "Pravila za kandidaturu za najviše funkcije trebaju biti ista za svakog građanina.", "axis": "representation", "direction": 1 },
+    { "text": "Pri donošenju važnih odluka treba osigurati saglasnost predstavnika svakog konstitutivnog naroda, čak i kada to uspori odlučivanje.", "axis": "representation", "direction": -1 },
+    { "text": "Politička prava pojedinca trebaju imati prednost kada su u sukobu s etničkim pravilima za obavljanje javne funkcije.", "axis": "representation", "direction": 1 },
+    { "text": "Institucije trebaju imati jasno određene zaštitne mehanizme za kolektivne interese konstitutivnih naroda.", "axis": "representation", "direction": -1 },
+    { "text": "Javne funkcije trebaju biti dostupne svim građanima pod jednakim uslovima, a ne raspoređene po etničkim kvotama.", "axis": "representation", "direction": 1 },
+    { "text": "Pri političkom predstavljanju treba dati prednost zaštiti kolektivnih prava naroda, čak i ako to ograniči princip jednakog glasa svakog građanina.", "axis": "representation", "direction": -1 }
+  ],
+  "answerScale": [
+    { "value": -2, "label": "Uopšte se ne slažem" },
+    { "value": -1, "label": "Uglavnom se ne slažem" },
+    { "value": 0, "label": "Nisam siguran/na" },
+    { "value": 1, "label": "Uglavnom se slažem" },
+    { "value": 2, "label": "Potpuno se slažem" }
+  ],
+  "axes": {
+    "economy": {
+      "name": "Ekonomska uloga države",
+      "negative": "Više javnih usluga i ulaganja",
+      "positive": "Veća uloga tržišta"
+    },
+    "representation": {
+      "name": "Političko predstavljanje",
+      "negative": "Kolektivno predstavljanje naroda",
+      "positive": "Jednaka građanska prava"
+    }
+  },
+  "methodNote": "Kviz ima 16 pitanja: osam o ekonomskoj ulozi države i osam o političkom predstavljanju. Odgovori se usmjeravaju prema odgovarajućem kraju ose i prosječe. Uz sedam stranaka iz Istinomjerovog praćenja obećanja dodani su NES i SBiH na osnovu javnih programa; uzorak nije potpuni pregled svih stranaka u BiH. Stranačke koordinate su ručno kodirane procjene iz povezanih programa, a ne odgovori stranaka na ovaj kviz. Zbog razlika u starosti i obimu programa, pouzdanost izvora nije jednaka za sve stranke. Rezultat nije preporuka za glasanje.",
+  "parties": [
+    {
+      "name": "BH Zeleni",
+      "shortName": "BHZ",
+      "x": -1.3,
+      "y": 1.5,
+      "basis": "Program ističe dostupne javne usluge, socijalnu sigurnost, jednake šanse i građanska prava. Tačka je gruba procjena programskih naglasaka.",
+      "sources": [
+        { "label": "Program BH Zelenih", "date": "provjereno 23.11.2026.", "url": "https://bhzeleni.ba/program/" },
+        { "label": "Demokratija i građanska prava", "date": "provjereno 23.11.2026.", "url": "https://bhzeleni.ba/program/demokratija/" }
+      ]
+    },
+    {
+      "name": "HDZ BiH",
+      "shortName": "HDZ",
+      "x": 0.8,
+      "y": -1.3,
+      "basis": "Izborni program navodi slobodno tržišno gospodarstvo i ravnopravnost konstitutivnih naroda. Tačka sažima samo ove dvije teme.",
+      "sources": [
+        { "label": "Izborni program HDZ-a BiH", "date": "program 2026; provjereno 23.11.2026.", "url": "https://hdzbih.org/hr/izborniprogram" }
+      ]
+    },
+    {
+      "name": "Narod i Pravda",
+      "shortName": "NiP",
+      "x": -0.8,
+      "y": 0.8,
+      "basis": "Programske politike uključuju javno zdravstvo, socijalnu politiku, radnička prava, jačanje institucija BiH i jednaka prava. Položaj je ručna procjena iz tih prioriteta.",
+      "sources": [
+        { "label": "Politike Naroda i Pravde", "date": "provjereno 23.11.2026.", "url": "https://www.narodipravda.ba/za-sta-se-zalazemo/politike" }
+      ]
+    },
+    {
+      "name": "Narodni evropski savez",
+      "shortName": "NES",
+      "x": 0.4,
+      "y": 0.5,
+      "basis": "Program podržava tržišnu privredu i privatno poduzetništvo, uz socijalna prava, ljudska prava i afirmaciju zajedničkog građanskog identiteta. Tačka je umjerena procjena programskih prioriteta; os političkog predstavljanja nije razrađena kroz detaljan prijedlog ustavnog modela.",
+      "confidence": "Ograničena pokrivenost: položaj na osi političkog predstavljanja procijenjen je iz općih programskih ciljeva.",
+      "sources": [
+        { "label": "Programski ciljevi NES-a", "date": "provjereno 24.11.2026.", "url": "https://nes.ba/programski-ciljevi/" }
+      ]
+    },
+    {
+      "name": "Naša stranka",
+      "shortName": "NS",
+      "x": 0.5,
+      "y": 1.2,
+      "basis": "Ekonomski dokument opisuje socijalno-liberalni pristup i slobodno tržište uz korektivnu ulogu države; građanske politike su navedene u programskom pregledu.",
+      "sources": [
+        { "label": "Ekonomske politike Naše stranke", "date": "program 2022; provjereno 23.11.2026.", "url": "https://www.nasastranka.ba/uploads/documents/4-ekonomske-politike-za-slobodno-i-sigurno-trziste_1667466657.pdf" },
+        { "label": "Politike Naše stranke 2022", "date": "provjereno 23.11.2026.", "url": "https://www.nasastranka.ba/bs/politike-2022" }
+      ]
+    },
+    {
+      "name": "SDP BiH",
+      "shortName": "SDP",
+      "x": -1.4,
+      "y": 1.1,
+      "basis": "Program ističe socijalnu državu, javne usluge, socijalnu sigurnost i jednaka prava građana. Tačka je procjena projektnog tima.",
+      "sources": [
+        { "label": "Program SDP BiH 2026–2030", "date": "program 2026; provjereno 23.11.2026.", "url": "https://www.sdp.ba/2030/" },
+        { "label": "Programska vizija SDP BiH", "date": "provjereno 23.11.2026.", "url": "https://www.sdp.ba/upload/documents/dokumenti/PROGRAM_SDP_BiH.pdf" }
+      ]
+    },
+    {
+      "name": "Stranka za Bosnu i Hercegovinu",
+      "shortName": "SBiH",
+      "x": -0.5,
+      "y": 1.6,
+      "basis": "Izborni program 2026. zagovara razvoj proizvodnje i javna ulaganja, a za uređenje države naglašava jednaka prava građana bez obzira na etnički identitet. Ekonomska tačka je procjena jer program ne nudi jednoznačno pozicioniranje na lijevo-desnoj skali.",
+      "confidence": "Ekonomska koordinata je približna: razvojna ulaganja ne određuju sama po sebi širu poresku i tržišnu politiku.",
+      "sources": [
+        { "label": "Izborni program SBiH 2026", "date": "program 2026; provjereno 24.11.2026.", "url": "https://program.sbih.ba/" },
+        { "label": "Programska deklaracija SBiH", "date": "provjereno 24.11.2026.", "url": "https://sbih.ba/programska-deklaracija/" }
+      ]
+    },
+    {
+      "name": "SNSD",
+      "shortName": "SNSD",
+      "x": 0.2,
+      "y": -1.5,
+      "basis": "Program se opisuje kao socijaldemokratski, prihvata tržišnu privredu uz državnu intervenciju i naglašava nadležnosti Republike Srpske i kolektivno odlučivanje. Koordinata je gruba procjena, ne stranačko mjerenje.",
+      "sources": [
+        { "label": "Programska opredjeljenja SNSD-a, VII Sabor", "date": "dokument 2024; provjereno 23.11.2026.", "url": "https://snsd.org/wp-content/uploads/2024/04/%D0%A1%D0%9D%D0%A1%D0%94-%D0%9F%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D1%81%D0%BA%D0%B0-%D0%BE%D0%BF%D1%80%D0%B5%D0%B4%D1%98%D0%B5%D1%99%D0%B5%D1%9A%D0%B0-VII-%D0%A1%D0%B0%D0%B1%D0%BE%D1%80-%D0%94%D0%BE%D0%B1%D0%BE%D1%98-30-09-2024.pdf" }
+      ]
+    },
+    {
+      "name": "Ujedinjena Srpska",
+      "shortName": "US",
+      "x": 1.0,
+      "y": -1.0,
+      "basis": "Program jasno podržava slobodnu tržišnu privredu i manju ulogu države u privredi. Za osu političkog predstavljanja dostupan program ne daje dovoljno razrađenih detalja; taj dio tačke je niske pouzdanosti i treba ga provjeriti dodatnim izvorima.",
+      "confidence": "Ograničena pokrivenost: ekonomski položaj je jasniji od položaja na osi predstavljanja.",
+      "sources": [
+        { "label": "Program Ujedinjene Srpske", "date": "provjereno 23.11.2026.", "url": "https://www.ujedinjenasrpska.rs/program-ujedinjene-srpske/" }
+      ]
+    }
+  ]
+}

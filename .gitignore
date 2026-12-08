@@ -1,0 +1,19 @@
+node_modules/
+dist/
+
+# Legacy app backup
+legacy.html
+app.js
+styles.css
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+*.local
+
+# OS files
+.DS_Store
