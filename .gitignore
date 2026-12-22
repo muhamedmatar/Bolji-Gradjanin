@@ -17,3 +17,6 @@ styles.css
 
 # OS files
 .DS_Store
+
+# Local project documentation
+/docs/

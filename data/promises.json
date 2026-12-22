@@ -2,105 +2,104 @@
   "partyComparison": {
     "period": "2022–2026",
     "institution": "Vijeće ministara Bosne i Hercegovine",
-    "sourceDate": "2026-09-02",
+    "sourceDate": null,
     "sourceName": "Istinomjer — obećanja po partijama",
     "sourceUrl": "https://istinomjer.ba/predizborna_obecanja/opci-izbori/2022-2026/vijece-ministara-bih/partije/",
     "methodUrl": "https://istinomjer.ba/metodologija/",
-    "aggregateSourceUrl": "https://istinomjer.ba/kraj-monitoringa-ispunjenosti-obecanja-i-pocetak-kampanje-za-predstojece-izbore/",
-    "scopeNote": "Ovo poređenje obuhvata samo sedam stranaka za koje je Istinomjer pratio obećanja na nivou Vijeća ministara BiH u mandatu 2022–2026. Ne predstavlja sve stranke na izborima. Obećanja se odnose na instituciju u kojoj radi više stranaka, pa rezultat ne zavisi samo od jedne stranke.",
-    "calculationNote": "Procenat = (potpuno ispunjena + ispunjena većim dijelom) ÷ sva praćena obećanja × 100. Procenat je zaokružen na jednu decimalu. Za SDP BiH raspodjela statusa izvedena je oduzimanjem pojedinačnih raspodjela ostalih šest stranaka od ukupnih statusa za Vijeće ministara; zbog toga su izvor i zbirni obračun posebno navedeni.",
+    "aggregateSourceUrl": "https://istinomjer.ba/rezultati-monitoringa-ispunjenosti-predizbornih-obecanja-vecina-obecanja-bez-potpune-realizacije/",
+    "scopeNote": "Presjek obuhvata obećanja koja Istinomjer prikazuje za Vijeće ministara BiH u mandatu 2022–2026. Broj i vrsta obećanja razlikuju se po strankama; rezultat ne mjeri samostalnu odgovornost stranke za zajednički rad institucije.",
+    "calculationNote": "Udio ispunjenih = broj statusa „Ispunjeno” ÷ broj svih praćenih obećanja × 100. Kumulativni prikazi dodaju statuse „U progresu” i zatim „Započeto”. Zaustavljeno i prekršeno ne ulaze u te zbirove.",
     "parties": [
       {
         "name": "BH Zeleni (BHZ)",
         "promises": 13,
         "statuses": {
           "fulfilled": 0,
-          "mostly": 0,
-          "partial": 4,
-          "minor": 5,
-          "unfulfilled": 4,
-          "unfounded": 0,
+          "inProgress": 0,
+          "started": 12,
+          "notStarted": 1,
+          "stopped": 0,
           "broken": 0
-        }
+        },
+        "id": "BHZ"
       },
       {
         "name": "HDZ BiH",
         "promises": 22,
         "statuses": {
-          "fulfilled": 1,
-          "mostly": 1,
-          "partial": 8,
-          "minor": 4,
-          "unfulfilled": 8,
-          "unfounded": 0,
+          "fulfilled": 0,
+          "inProgress": 4,
+          "started": 11,
+          "notStarted": 7,
+          "stopped": 0,
           "broken": 0
-        }
+        },
+        "id": "HDZ"
       },
       {
         "name": "NiP",
         "promises": 75,
         "statuses": {
-          "fulfilled": 4,
-          "mostly": 3,
-          "partial": 25,
-          "minor": 13,
-          "unfulfilled": 29,
-          "unfounded": 1,
+          "fulfilled": 5,
+          "inProgress": 4,
+          "started": 39,
+          "notStarted": 27,
+          "stopped": 0,
           "broken": 0
-        }
+        },
+        "id": "NiP"
       },
       {
         "name": "Naša stranka",
         "promises": 37,
         "statuses": {
-          "fulfilled": 1,
-          "mostly": 1,
-          "partial": 5,
-          "minor": 7,
-          "unfulfilled": 22,
-          "unfounded": 0,
+          "fulfilled": 0,
+          "inProgress": 3,
+          "started": 12,
+          "notStarted": 21,
+          "stopped": 0,
           "broken": 1
-        }
+        },
+        "id": "NS"
       },
       {
         "name": "SDP BiH",
         "promises": 101,
         "statuses": {
           "fulfilled": 2,
-          "mostly": 7,
-          "partial": 17,
-          "minor": 22,
-          "unfulfilled": 52,
-          "unfounded": 1,
+          "inProgress": 4,
+          "started": 35,
+          "notStarted": 59,
+          "stopped": 1,
           "broken": 0
         },
-        "derived": true
+        "id": "SDP"
       },
       {
         "name": "SNSD",
         "promises": 2,
         "statuses": {
           "fulfilled": 0,
-          "mostly": 0,
-          "partial": 0,
-          "minor": 0,
-          "unfulfilled": 2,
-          "unfounded": 0,
+          "inProgress": 0,
+          "started": 0,
+          "notStarted": 2,
+          "stopped": 0,
           "broken": 0
-        }
+        },
+        "id": "SNSD"
       },
       {
         "name": "Ujedinjena Srpska",
         "promises": 1,
         "statuses": {
           "fulfilled": 0,
-          "mostly": 0,
-          "partial": 0,
-          "minor": 0,
-          "unfulfilled": 1,
-          "unfounded": 0,
+          "inProgress": 0,
+          "started": 0,
+          "notStarted": 1,
+          "stopped": 0,
           "broken": 0
-        }
+        },
+        "id": "US"
       }
     ],
     "statusLabels": [
@@ -109,30 +108,35 @@
         "label": "Ispunjeno"
       },
       {
-        "key": "mostly",
-        "label": "Ispunjeno većim dijelom"
+        "key": "inProgress",
+        "label": "U progresu"
       },
       {
-        "key": "partial",
-        "label": "Djelimično ispunjeno"
+        "key": "started",
+        "label": "Započeto"
       },
       {
-        "key": "minor",
-        "label": "Ispunjeno manjim dijelom"
+        "key": "notStarted",
+        "label": "Nije započeto"
       },
       {
-        "key": "unfulfilled",
-        "label": "Neispunjeno"
-      },
-      {
-        "key": "unfounded",
-        "label": "Neutemeljeno"
+        "key": "stopped",
+        "label": "Zaustavljeno"
       },
       {
         "key": "broken",
         "label": "Prekršeno"
       }
+    ],
+    "checkedDate": "2026-08-26",
+    "untrackedParties": [
+      "NES",
+      "Stranka za Bosnu i Hercegovinu",
+      "SDA",
+      "Demokratska fronta",
+      "PDP",
+      "SDS"
     ]
   },
-  "projectNote": "Brojevi su ručno uneseni iz izvještaja Istinomjera i provjereni 23. novembra 2026. Statusi i metodologija su ocjene Istinomjera, a ne nezavisna revizija projekta Bolji Građanin."
+  "projectNote": "Brojevi su prebrojani iz prikazanih pojedinačnih statusa u evidenciji Istinomjera. Kategorije su prenesene bez pretvaranja u djelimično ili većinski ispunjeno."
 }

@@ -1,139 +1,887 @@
 {
-  "checkedDate": "2026-11-24",
-  "questions": [
-    { "text": "Država treba više ulagati u dostupno javno zdravstvo i obrazovanje, čak i kada to zahtijeva veća javna izdvajanja.", "axis": "economy", "direction": -1 },
-    { "text": "Privatna konkurencija treba imati veću ulogu u pružanju usluga, a država manju.", "axis": "economy", "direction": 1 },
-    { "text": "Veća izdvajanja za socijalnu zaštitu opravdavaju progresivnije oporezivanje viših prihoda.", "axis": "economy", "direction": -1 },
-    { "text": "Niži porezi i jednostavnija pravila za preduzeća važniji su od većeg finansiranja javnih usluga.", "axis": "economy", "direction": 1 },
-    { "text": "Radnička prava i sigurnost zaposlenja treba dodatno ojačati, čak i ako to poslodavcima smanji fleksibilnost.", "axis": "economy", "direction": -1 },
-    { "text": "Privredi bi koristilo da država smanji regulaciju i olakša pokretanje i vođenje privatnih preduzeća.", "axis": "economy", "direction": 1 },
-    { "text": "Javna ulaganja trebaju prvenstveno smanjivati razlike u kvalitetu života između regija.", "axis": "economy", "direction": -1 },
-    { "text": "Država treba ograničiti subvencije i prepustiti tržištu da odluči koja preduzeća i grane mogu opstati.", "axis": "economy", "direction": 1 },
-    { "text": "Svi građani trebaju imati jednaka prava da se kandiduju za javne funkcije, bez obzira na etničku pripadnost.", "axis": "representation", "direction": 1 },
-    { "text": "Ustavni sistem treba zadržati snažne mehanizme kolektivnog predstavljanja konstitutivnih naroda.", "axis": "representation", "direction": -1 },
-    { "text": "Pravila za kandidaturu za najviše funkcije trebaju biti ista za svakog građanina.", "axis": "representation", "direction": 1 },
-    { "text": "Pri donošenju važnih odluka treba osigurati saglasnost predstavnika svakog konstitutivnog naroda, čak i kada to uspori odlučivanje.", "axis": "representation", "direction": -1 },
-    { "text": "Politička prava pojedinca trebaju imati prednost kada su u sukobu s etničkim pravilima za obavljanje javne funkcije.", "axis": "representation", "direction": 1 },
-    { "text": "Institucije trebaju imati jasno određene zaštitne mehanizme za kolektivne interese konstitutivnih naroda.", "axis": "representation", "direction": -1 },
-    { "text": "Javne funkcije trebaju biti dostupne svim građanima pod jednakim uslovima, a ne raspoređene po etničkim kvotama.", "axis": "representation", "direction": 1 },
-    { "text": "Pri političkom predstavljanju treba dati prednost zaštiti kolektivnih prava naroda, čak i ako to ograniči princip jednakog glasa svakog građanina.", "axis": "representation", "direction": -1 }
-  ],
-  "answerScale": [
-    { "value": -2, "label": "Uopšte se ne slažem" },
-    { "value": -1, "label": "Uglavnom se ne slažem" },
-    { "value": 0, "label": "Nisam siguran/na" },
-    { "value": 1, "label": "Uglavnom se slažem" },
-    { "value": 2, "label": "Potpuno se slažem" }
-  ],
+  "version": "2.0",
+  "checkedDate": "2026-12-22",
+  "methodNote": "Projektne procjene odgovora na 16 pitanja izvedene su iz dostavljenih programskih sažetaka i navedenih izvora. To nisu zvanični odgovori stranaka. Izvori nisu povezani s pojedinačnim ocjenama pa kodiranje treba dodatno provjeriti. Istinomjerovi rezultati institucija prikazuju se odvojeno od političkog podudaranja.",
+  "scoring": {
+    "axisFormula": "sum(weight * answer * direction) / sum(weight * 2)",
+    "matchFormula": "100 * (1 - sum(weight * abs(userAnswer - partyAnswer)) / sum(weight * 4))",
+    "allowImportanceWeight": true,
+    "importanceMultiplier": 2,
+    "skipValue": null
+  },
+  "istinomjerContext2022_2026": {
+    "sourceUrl": "https://istinomjer.ba/rezultati-monitoringa-ispunjenosti-predizbornih-obecanja-vecina-obecanja-bez-potpune-realizacije/",
+    "publishedDate": "2026-09-02",
+    "overallFulfilledOrMostlyPercent": 14.7,
+    "overallFulfilledOrMostlyCount": 154,
+    "levels": {
+      "vm_bih": {
+        "name": "Vijeće ministara BiH",
+        "totalPromises": 251,
+        "fulfilled": 8,
+        "mostlyFulfilled": 12,
+        "partiallyFulfilled": 59,
+        "minimallyFulfilled": 51,
+        "url": "https://istinomjer.ba/predizborna_obecanja/opci-izbori/2022-2026/vijece-ministara-bih/"
+      },
+      "vlada_fbih": {
+        "name": "Vlada FBiH",
+        "totalPromises": 496,
+        "fulfilled": 20,
+        "mostlyFulfilled": 48,
+        "partiallyFulfilled": 134,
+        "minimallyFulfilled": 60,
+        "unfulfilled": 223,
+        "url": "https://istinomjer.ba/predizborna_obecanja/opci-izbori/2022-2026/vlada-fbih/"
+      },
+      "vlada_rs": {
+        "name": "Vlada RS",
+        "totalPromises": 106,
+        "note": "Monitoring zaključen ranije nakon prestanka mandata Vlade Radovana Viškovića.",
+        "url": "https://istinomjer.ba/predizborna_obecanja/opci-izbori/2022-2026/vlada-rs/",
+        "fulfilled": 5,
+        "mostlyFulfilled": 10
+      },
+      "vlada_ks": {
+        "name": "Vlada Kantona Sarajevo",
+        "totalPromises": 194,
+        "fulfilled": 18,
+        "mostlyFulfilled": 33,
+        "url": "https://istinomjer.ba/predizborna_obecanja/opci-izbori/2022-2026/"
+      }
+    }
+  },
   "axes": {
     "economy": {
       "name": "Ekonomska uloga države",
-      "negative": "Više javnih usluga i ulaganja",
-      "positive": "Veća uloga tržišta"
+      "negative": "Javne usluge i socijalna država",
+      "positive": "Tržište i rasterećenje privrede"
     },
     "representation": {
-      "name": "Političko predstavljanje",
-      "negative": "Kolektivno predstavljanje naroda",
-      "positive": "Jednaka građanska prava"
+      "name": "Uređenje i političko predstavljanje",
+      "negative": "Građanski model i jedinstvena država",
+      "positive": "Kolektivno predstavljanje i entitetska autonomija"
     }
   },
-  "methodNote": "Kviz ima 16 pitanja: osam o ekonomskoj ulozi države i osam o političkom predstavljanju. Odgovori se usmjeravaju prema odgovarajućem kraju ose i prosječe. Uz sedam stranaka iz Istinomjerovog praćenja obećanja dodani su NES i SBiH na osnovu javnih programa; uzorak nije potpuni pregled svih stranaka u BiH. Stranačke koordinate su ručno kodirane procjene iz povezanih programa, a ne odgovori stranaka na ovaj kviz. Zbog razlika u starosti i obimu programa, pouzdanost izvora nije jednaka za sve stranke. Rezultat nije preporuka za glasanje.",
+  "answerScale": [
+    {
+      "value": -2,
+      "label": "Uopšte se ne slažem"
+    },
+    {
+      "value": -1,
+      "label": "Uglavnom se ne slažem"
+    },
+    {
+      "value": 0,
+      "label": "Neutralno / Kombinovano"
+    },
+    {
+      "value": 1,
+      "label": "Uglavnom se slažem"
+    },
+    {
+      "value": 2,
+      "label": "Potpuno se slažem"
+    }
+  ],
+  "questions": [
+    {
+      "id": "eco_1",
+      "topic": "Javno zdravstvo i obrazovanje",
+      "text": "Država treba povećati ulaganja u javno zdravstvo i obrazovanje, čak i ako to zahtijeva veća budžetska izdvajanja.",
+      "axis": "economy",
+      "direction": -1
+    },
+    {
+      "id": "eco_2",
+      "topic": "Porezi i doprinosi",
+      "text": "Smanjenje poreza i doprinosa na plate važnije je za privredu od povećanja budžeta za javne programe.",
+      "axis": "economy",
+      "direction": 1
+    },
+    {
+      "id": "eco_3",
+      "topic": "Minimalna plata i prava radnika",
+      "text": "Vlade trebaju zakonski podizati minimalnu platu i štititi radnike, čak i kada poslodavci upozoravaju na rast troškova.",
+      "axis": "economy",
+      "direction": -1
+    },
+    {
+      "id": "eco_4",
+      "topic": "Privatni sektor i deregulacija",
+      "text": "Država treba smanjiti administrativne barijere i osloniti se na privatne investicije kao glavni pokretač ekonomskog rasta.",
+      "axis": "economy",
+      "direction": 1
+    },
+    {
+      "id": "eco_5",
+      "topic": "Strateška javna preduzeća",
+      "text": "Elektroenergetski sektor, šume i komunalna preduzeća trebaju ostati u većinskom javnom vlasništvu.",
+      "axis": "economy",
+      "direction": -1
+    },
+    {
+      "id": "eco_6",
+      "topic": "Privatna konkurencija u uslugama",
+      "text": "Privatnim kompanijama treba omogućiti veće učešće u pružanju usluga poput zdravstva, prevoza i infrastrukture.",
+      "axis": "economy",
+      "direction": 1
+    },
+    {
+      "id": "eco_7",
+      "topic": "Socijalna zaštita i penzije",
+      "text": "Socijalna davanja i penzije trebaju imati prioritet u budžetu, finansirani progresivnijim oporezivanjem viših prihoda i dobiti.",
+      "axis": "economy",
+      "direction": -1
+    },
+    {
+      "id": "eco_8",
+      "topic": "Subvencije i tržišna selekcija",
+      "text": "Javne subvencije neefikasnim javnim i privatnim firmama treba ukinuti i prepustiti tržištu opstanak preduzeća.",
+      "axis": "economy",
+      "direction": 1
+    },
+    {
+      "id": "rep_1",
+      "topic": "Kandidatura bez etničkog uvjeta",
+      "text": "Svaki građanin BiH treba imati jednako pravo da se kandiduje za Predsjedništvo i Dom naroda, bez obzira na etničku pripadnost i mjesto prebivališta.",
+      "axis": "representation",
+      "direction": -1
+    },
+    {
+      "id": "rep_2",
+      "topic": "Konstitutivni narodi",
+      "text": "Ustavni sistem mora zadržati snažne mehanizme legitimnog predstavljanja sva tri konstitutivna naroda.",
+      "axis": "representation",
+      "direction": 1
+    },
+    {
+      "id": "rep_3",
+      "topic": "Nadležnosti domova naroda",
+      "text": "Nadležnosti domova naroda treba suziti isključivo na jasno definisana pitanja vitalnog nacionalnog interesa, kako ne bi blokirali redovno donošenje zakona.",
+      "axis": "representation",
+      "direction": -1
+    },
+    {
+      "id": "rep_4",
+      "topic": "Pravo veta i konsenzus",
+      "text": "Pri donošenju ključnih državnih odluka neophodna je saglasnost predstavnika svih konstitutivnih naroda i entiteta, čak i kada to usporava rad institucija.",
+      "axis": "representation",
+      "direction": 1
+    },
+    {
+      "id": "rep_5",
+      "topic": "Nadležnosti državnih institucija",
+      "text": "Državne institucije BiH trebaju imati veće nadležnosti u oblastima pravosuđa, jedinstvenog tržišta i EU integracija radi funkcionalnije države.",
+      "axis": "representation",
+      "direction": -1
+    },
+    {
+      "id": "rep_6",
+      "topic": "Autonomija entiteta i kantona",
+      "text": "Očuvanje širokih ustavnih nadležnosti entiteta (i kantona u FBiH) ključno je za političku stabilnost BiH.",
+      "axis": "representation",
+      "direction": 1
+    },
+    {
+      "id": "rep_7",
+      "topic": "Meritokratija vs. etničke kvote",
+      "text": "Zapošljavanje i imenovanja u javnoj upravi trebaju se zasnivati prvenstveno na stručnosti, a ne na etničkim kvotama.",
+      "axis": "representation",
+      "direction": -1
+    },
+    {
+      "id": "rep_8",
+      "topic": "Izborne jedinice i predstavljanje",
+      "text": "Izborni zakon treba urediti tako da garantuje da jedan konstitutivni narod ne može birati političke predstavnike drugom narodu.",
+      "axis": "representation",
+      "direction": 1
+    }
+  ],
   "parties": [
     {
       "name": "BH Zeleni",
       "shortName": "BHZ",
-      "x": -1.3,
-      "y": 1.5,
-      "basis": "Program ističe dostupne javne usluge, socijalnu sigurnost, jednake šanse i građanska prava. Tačka je gruba procjena programskih naglasaka.",
+      "role2022_2026": "government",
+      "x": -0.67,
+      "y": -0.58,
+      "coverage": 0.75,
+      "confidence": "medium",
+      "istinomjer": {
+        "trackedInExecutive2022_2026": true,
+        "levels": [
+          {
+            "level": "Vijeće ministara BiH",
+            "trackedPromises": 13
+          }
+        ],
+        "summary": "Učestvovali u Vijeću ministara BiH (13 praćenih obećanja), gdje je koalicija ukupno ostvarila najslabiji rezultat među praćenim nivoima (8 potpuno i 12 većim dijelom ispunjenih od 251).",
+        "url": "https://istinomjer.ba/predizborna_obecanja/opci-izbori/2022-2026/vijece-ministara-bih/"
+      },
+      "positions": {
+        "eco_1": 2,
+        "eco_2": null,
+        "eco_3": 1,
+        "eco_4": 0,
+        "eco_5": 2,
+        "eco_6": -1,
+        "eco_7": 2,
+        "eco_8": null,
+        "rep_1": 2,
+        "rep_2": 0,
+        "rep_3": 1,
+        "rep_4": null,
+        "rep_5": 2,
+        "rep_6": -1,
+        "rep_7": 1,
+        "rep_8": null
+      },
+      "evidence": {
+        "economy": "Program naglašava javno zdravstvo, socijalnu pravdu i zaštitu javnih prirodnih resursa; bez preciznog poreskog modela.",
+        "representation": "Zagovaraju građanska prava i državne EU/okolišne standarde, uz pragmatično koaliciono djelovanje u VM BiH."
+      },
       "sources": [
-        { "label": "Program BH Zelenih", "date": "provjereno 23.11.2026.", "url": "https://bhzeleni.ba/program/" },
-        { "label": "Demokratija i građanska prava", "date": "provjereno 23.11.2026.", "url": "https://bhzeleni.ba/program/demokratija/" }
+        {
+          "label": "Istinomjer — Vijeće ministara BiH 2022–2026",
+          "url": "https://istinomjer.ba/predizborna_obecanja/opci-izbori/2022-2026/vijece-ministara-bih/"
+        },
+        {
+          "label": "Program BH Zelenih",
+          "url": "https://bhzeleni.ba/program/"
+        }
       ]
     },
     {
       "name": "HDZ BiH",
       "shortName": "HDZ",
-      "x": 0.8,
-      "y": -1.3,
-      "basis": "Izborni program navodi slobodno tržišno gospodarstvo i ravnopravnost konstitutivnih naroda. Tačka sažima samo ove dvije teme.",
+      "role2022_2026": "government",
+      "x": 0.38,
+      "y": 0.81,
+      "coverage": 1.0,
+      "confidence": "high",
+      "istinomjer": {
+        "trackedInExecutive2022_2026": true,
+        "levels": [
+          {
+            "level": "Vijeće ministara BiH",
+            "trackedPromises": 22
+          },
+          {
+            "level": "Vlada FBiH",
+            "trackedPromises": 35
+          }
+        ],
+        "summary": "Praćeno 57 obećanja na nivou BiH i FBiH. Ključno obećanje o ustavnoj i izbornoj reformi ponovo je ocijenjeno neispunjenim na kraju mandata 2022–2026.",
+        "url": "https://istinomjer.ba/predizborni-programi-2026-reforme-koje-se-obecavaju-od-izbora-do-izbora/"
+      },
+      "positions": {
+        "eco_1": 1,
+        "eco_2": 2,
+        "eco_3": -1,
+        "eco_4": 2,
+        "eco_5": 0,
+        "eco_6": 1,
+        "eco_7": 0,
+        "eco_8": 1,
+        "rep_1": -1,
+        "rep_2": 2,
+        "rep_3": -2,
+        "rep_4": 2,
+        "rep_5": -1,
+        "rep_6": 2,
+        "rep_7": -1,
+        "rep_8": 2
+      },
+      "evidence": {
+        "economy": "Izborni program zagovara slobodno tržišno gospodarstvo, poresko rasterećenje i poduzetništvo.",
+        "representation": "Dosljedno insistiraju na legitimnom predstavljanju konstitutivnih naroda, očuvanju Doma naroda i izmjenama Izbornog zakona."
+      },
       "sources": [
-        { "label": "Izborni program HDZ-a BiH", "date": "program 2026; provjereno 23.11.2026.", "url": "https://hdzbih.org/hr/izborniprogram" }
+        {
+          "label": "Istinomjer — Predizborni programi 2026 i ocjena mandata",
+          "url": "https://istinomjer.ba/predizborni-programi-2026-reforme-koje-se-obecavaju-od-izbora-do-izbora/"
+        },
+        {
+          "label": "Izborni program HDZ-a BiH",
+          "url": "https://hdzbih.org/hr/izborniprogram"
+        }
       ]
     },
     {
       "name": "Narod i Pravda",
       "shortName": "NiP",
-      "x": -0.8,
-      "y": 0.8,
-      "basis": "Programske politike uključuju javno zdravstvo, socijalnu politiku, radnička prava, jačanje institucija BiH i jednaka prava. Položaj je ručna procjena iz tih prioriteta.",
+      "role2022_2026": "government",
+      "x": 0.13,
+      "y": -0.44,
+      "coverage": 1.0,
+      "confidence": "high",
+      "istinomjer": {
+        "trackedInExecutive2022_2026": true,
+        "levels": [
+          {
+            "level": "Vijeće ministara BiH",
+            "trackedPromises": 75
+          },
+          {
+            "level": "Vlada FBiH",
+            "trackedPromises": 134
+          },
+          {
+            "level": "Vlada KS (koalicioni sporazum)",
+            "trackedPromises": 194
+          }
+        ],
+        "summary": "Drugi najveći broj praćenih obećanja na državnom i federalnom nivou; u FBiH započete aktivnosti na antikorupcijskim i socijalnim mjerama, dok je najveći udio realizacije ostvaren u KS.",
+        "url": "https://istinomjer.ba/predizborna_obecanja/opci-izbori/2022-2026/vlada-fbih/"
+      },
+      "positions": {
+        "eco_1": 1,
+        "eco_2": 2,
+        "eco_3": 1,
+        "eco_4": 2,
+        "eco_5": 1,
+        "eco_6": 1,
+        "eco_7": 1,
+        "eco_8": 1,
+        "rep_1": 2,
+        "rep_2": 0,
+        "rep_3": 1,
+        "rep_4": 0,
+        "rep_5": 2,
+        "rep_6": -1,
+        "rep_7": 1,
+        "rep_8": 0
+      },
+      "evidence": {
+        "economy": "Kombinuju podršku realnom sektoru i fiskalnom rasterećenju sa socijalnim i pronatalitetnim mjerama u FBiH i KS.",
+        "representation": "Zagovaraju uklanjanje diskriminacije i jačanje države, uz spremnost na preciziranje VNI i kompromise u državnoj koaliciji."
+      },
       "sources": [
-        { "label": "Politike Naroda i Pravde", "date": "provjereno 23.11.2026.", "url": "https://www.narodipravda.ba/za-sta-se-zalazemo/politike" }
+        {
+          "label": "Istinomjer — Vlada FBiH 2022–2026",
+          "url": "https://istinomjer.ba/predizborna_obecanja/opci-izbori/2022-2026/vlada-fbih/"
+        },
+        {
+          "label": "Politike Naroda i Pravde",
+          "url": "https://www.narodipravda.ba/za-sta-se-zalazemo/politike"
+        }
       ]
     },
     {
       "name": "Narodni evropski savez",
       "shortName": "NES",
-      "x": 0.4,
-      "y": 0.5,
-      "basis": "Program podržava tržišnu privredu i privatno poduzetništvo, uz socijalna prava, ljudska prava i afirmaciju zajedničkog građanskog identiteta. Tačka je umjerena procjena programskih prioriteta; os političkog predstavljanja nije razrađena kroz detaljan prijedlog ustavnog modela.",
-      "confidence": "Ograničena pokrivenost: položaj na osi političkog predstavljanja procijenjen je iz općih programskih ciljeva.",
+      "role2022_2026": "opposition",
+      "x": 0.25,
+      "y": -0.38,
+      "coverage": 1.0,
+      "confidence": "high",
+      "istinomjer": {
+        "trackedInExecutive2022_2026": false,
+        "levels": [],
+        "summary": "U mandatu 2022–2026 djelovali iz opozicije na državnom i federalnom nivou (zastupnici u PSBiH); bez izvršnog monitoringa obećanja na tim nivoima.",
+        "url": "https://istinomjer.ba/treca-godina-mandata-psbih-fokus-na-budzetu-i-reformama-u-pravosudju-i-sigurnosnom-sektoru/"
+      },
+      "positions": {
+        "eco_1": 1,
+        "eco_2": 2,
+        "eco_3": 0,
+        "eco_4": 2,
+        "eco_5": 1,
+        "eco_6": 1,
+        "eco_7": 0,
+        "eco_8": 1,
+        "rep_1": 2,
+        "rep_2": 1,
+        "rep_3": 1,
+        "rep_4": 0,
+        "rep_5": 2,
+        "rep_6": 0,
+        "rep_7": 1,
+        "rep_8": -1
+      },
+      "evidence": {
+        "economy": "Programski ciljevi i Statut jasno podržavaju tržišnu privredu i privatno poduzetništvo.",
+        "representation": "Sporazum NES–ZNG kombinuje jednako pravo kandidature za sve građane sa zaštitom vitalnih nacionalnih interesa."
+      },
       "sources": [
-        { "label": "Programski ciljevi NES-a", "date": "provjereno 24.11.2026.", "url": "https://nes.ba/programski-ciljevi/" }
+        {
+          "label": "Statut NES BiH (2023)",
+          "url": "https://nes.ba/wp-content/uploads/2023/06/STATUT-NES-BiH_usvojena-verzija_03.06.2023.pdf"
+        },
+        {
+          "label": "Sporazum NES i Za nove generacije",
+          "url": "https://nes.ba/wp-content/uploads/2022/06/Sporazum-NES-Za-nove-generacije.pdf"
+        }
       ]
     },
     {
       "name": "Naša stranka",
       "shortName": "NS",
-      "x": 0.5,
-      "y": 1.2,
-      "basis": "Ekonomski dokument opisuje socijalno-liberalni pristup i slobodno tržište uz korektivnu ulogu države; građanske politike su navedene u programskom pregledu.",
+      "role2022_2026": "government",
+      "x": 0.31,
+      "y": -0.88,
+      "coverage": 1.0,
+      "confidence": "high",
+      "istinomjer": {
+        "trackedInExecutive2022_2026": true,
+        "levels": [
+          {
+            "level": "Vijeće ministara BiH",
+            "trackedPromises": 37
+          },
+          {
+            "level": "Vlada FBiH",
+            "trackedPromises": 84
+          },
+          {
+            "level": "Vlada KS (koalicioni sporazum)",
+            "trackedPromises": 194
+          }
+        ],
+        "summary": "Praćeno 121 obećanje na nivou BiH i FBiH te 194 zajedničke mjere u KS, gdje je zabilježen najviši procenat realizacije među praćenim vladama.",
+        "url": "https://istinomjer.ba/predizborna_obecanja/opci-izbori/2022-2026/"
+      },
+      "positions": {
+        "eco_1": 1,
+        "eco_2": 2,
+        "eco_3": 0,
+        "eco_4": 2,
+        "eco_5": 0,
+        "eco_6": 1,
+        "eco_7": 1,
+        "eco_8": 2,
+        "rep_1": 2,
+        "rep_2": -2,
+        "rep_3": 2,
+        "rep_4": -1,
+        "rep_5": 2,
+        "rep_6": -1,
+        "rep_7": 2,
+        "rep_8": -2
+      },
+      "evidence": {
+        "economy": "Socijalno-liberalan profil: zagovaraju smanjenje doprinosa, slobodno tržište i ukidanje subvencija neefikasnim javnim firmama uz korektivnu socijalnu politiku.",
+        "representation": "Prijedlog ustavnih izmjena zagovara građanski model, jednaku kandidaturu i depolitizaciju uz sužen mehanizam zaštite VNI."
+      },
       "sources": [
-        { "label": "Ekonomske politike Naše stranke", "date": "program 2022; provjereno 23.11.2026.", "url": "https://www.nasastranka.ba/uploads/documents/4-ekonomske-politike-za-slobodno-i-sigurno-trziste_1667466657.pdf" },
-        { "label": "Politike Naše stranke 2022", "date": "provjereno 23.11.2026.", "url": "https://www.nasastranka.ba/bs/politike-2022" }
+        {
+          "label": "Istinomjer — Monitoring 2022–2026",
+          "url": "https://istinomjer.ba/predizborna_obecanja/opci-izbori/2022-2026/"
+        },
+        {
+          "label": "Ekonomske politike Naše stranke",
+          "url": "https://www.nasastranka.ba/uploads/documents/4-ekonomske-politike-za-slobodno-i-sigurno-trziste_1667466657.pdf"
+        },
+        {
+          "label": "Izmjene Ustava BiH — Naša stranka",
+          "url": "https://www.nasastranka.ba/uploads/documents/2-izmjene-ustava-bih_1667466656.pdf"
+        }
       ]
     },
     {
       "name": "SDP BiH",
       "shortName": "SDP",
-      "x": -1.4,
-      "y": 1.1,
-      "basis": "Program ističe socijalnu državu, javne usluge, socijalnu sigurnost i jednaka prava građana. Tačka je procjena projektnog tima.",
+      "role2022_2026": "government",
+      "x": -0.56,
+      "y": -0.75,
+      "coverage": 1.0,
+      "confidence": "high",
+      "istinomjer": {
+        "trackedInExecutive2022_2026": true,
+        "levels": [
+          {
+            "level": "Vijeće ministara BiH",
+            "trackedPromises": 101
+          },
+          {
+            "level": "Vlada FBiH",
+            "trackedPromises": 227
+          },
+          {
+            "level": "Vlada KS (koalicioni sporazum)",
+            "trackedPromises": 194
+          }
+        ],
+        "summary": "Najveći broj praćenih obećanja (328 na nivou BiH i FBiH). Na čelu Vlade FBiH zabilježeni su pomaci u dijelu socijalnih i radnih politika, dok je većina dugoročnih reformi ostala neispunjena ili djelimična.",
+        "url": "https://istinomjer.ba/tri-godine-mandata-vlade-federacije-bih-znacajniji-stepen-realizacije-obecanja-iz-oblasti-socijalne-politike/"
+      },
+      "positions": {
+        "eco_1": 2,
+        "eco_2": 0,
+        "eco_3": 2,
+        "eco_4": 1,
+        "eco_5": 2,
+        "eco_6": -1,
+        "eco_7": 2,
+        "eco_8": -1,
+        "rep_1": 2,
+        "rep_2": -1,
+        "rep_3": 2,
+        "rep_4": -1,
+        "rep_5": 2,
+        "rep_6": -1,
+        "rep_7": 1,
+        "rep_8": -2
+      },
+      "evidence": {
+        "economy": "Program 2026–2030 i praksa Vlade FBiH stavljaju fokus na minimalnu platu, penzije, javno zdravstvo i sigurnost radnika, uz sporije fiskalno rasterećenje.",
+        "representation": "Zagovaraju građansku ravnopravnost i provedbu presuda ESLJP, uz pragmatično koaliciono upravljanje unutar dejtonskog okvira."
+      },
       "sources": [
-        { "label": "Program SDP BiH 2026–2030", "date": "program 2026; provjereno 23.11.2026.", "url": "https://www.sdp.ba/2030/" },
-        { "label": "Programska vizija SDP BiH", "date": "provjereno 23.11.2026.", "url": "https://www.sdp.ba/upload/documents/dokumenti/PROGRAM_SDP_BiH.pdf" }
+        {
+          "label": "Istinomjer — Tri godine mandata Vlade FBiH",
+          "url": "https://istinomjer.ba/tri-godine-mandata-vlade-federacije-bih-znacajniji-stepen-realizacije-obecanja-iz-oblasti-socijalne-politike/"
+        },
+        {
+          "label": "Program SDP BiH 2026–2030",
+          "url": "https://www.sdp.ba/2030/"
+        }
       ]
     },
     {
       "name": "Stranka za Bosnu i Hercegovinu",
       "shortName": "SBiH",
-      "x": -0.5,
-      "y": 1.6,
-      "basis": "Izborni program 2026. zagovara razvoj proizvodnje i javna ulaganja, a za uređenje države naglašava jednaka prava građana bez obzira na etnički identitet. Ekonomska tačka je procjena jer program ne nudi jednoznačno pozicioniranje na lijevo-desnoj skali.",
-      "confidence": "Ekonomska koordinata je približna: razvojna ulaganja ne određuju sama po sebi širu poresku i tržišnu politiku.",
+      "role2022_2026": "opposition",
+      "x": -0.13,
+      "y": -0.88,
+      "coverage": 1.0,
+      "confidence": "high",
+      "istinomjer": {
+        "trackedInExecutive2022_2026": false,
+        "levels": [],
+        "summary": "U mandatu 2022–2026 opozicija na državnom i federalnom nivou; bez monitoringa izvršnih obećanja na tim nivoima.",
+        "url": "https://istinomjer.ba/"
+      },
+      "positions": {
+        "eco_1": 1,
+        "eco_2": 2,
+        "eco_3": 1,
+        "eco_4": 1,
+        "eco_5": 2,
+        "eco_6": 0,
+        "eco_7": 1,
+        "eco_8": 0,
+        "rep_1": 2,
+        "rep_2": -1,
+        "rep_3": 2,
+        "rep_4": -2,
+        "rep_5": 2,
+        "rep_6": -2,
+        "rep_7": 1,
+        "rep_8": -2
+      },
+      "evidence": {
+        "economy": "Kombinuju niže poresko opterećenje i podršku poduzetništvu s jakim javnim vlasništvom u energetici i strateškim resursima.",
+        "representation": "Programska deklaracija snažno zagovara funkcionalnu građansku državu, uklanjanje diskriminacije i smanjenje entitetskih/etničkih blokada."
+      },
       "sources": [
-        { "label": "Izborni program SBiH 2026", "date": "program 2026; provjereno 24.11.2026.", "url": "https://program.sbih.ba/" },
-        { "label": "Programska deklaracija SBiH", "date": "provjereno 24.11.2026.", "url": "https://sbih.ba/programska-deklaracija/" }
+        {
+          "label": "Programska deklaracija SBiH",
+          "url": "https://sbih.ba/programska-deklaracija/"
+        },
+        {
+          "label": "Ekonomija i tržište rada — SBiH",
+          "url": "https://sbih.ba/ekonomija-i-trziste-rada/"
+        }
       ]
     },
     {
       "name": "SNSD",
       "shortName": "SNSD",
-      "x": 0.2,
-      "y": -1.5,
-      "basis": "Program se opisuje kao socijaldemokratski, prihvata tržišnu privredu uz državnu intervenciju i naglašava nadležnosti Republike Srpske i kolektivno odlučivanje. Koordinata je gruba procjena, ne stranačko mjerenje.",
+      "role2022_2026": "government",
+      "x": -0.19,
+      "y": 0.94,
+      "coverage": 1.0,
+      "confidence": "high",
+      "istinomjer": {
+        "trackedInExecutive2022_2026": true,
+        "levels": [
+          {
+            "level": "Vijeće ministara BiH",
+            "trackedPromises": 2
+          },
+          {
+            "level": "Vlada RS",
+            "trackedPromises": 69
+          }
+        ],
+        "summary": "U Vladi RS praćeno 69 obećanja (59 iz ekonomije, 6 socijalna politika, 3 obrazovanje, 1 zdravstvo); monitoring zaključen ranije prestankom mandata Vlade Radovana Viškovića.",
+        "url": "https://istinomjer.ba/predizborna_obecanja/opci-izbori/2022-2026/vlada-rs/snsd/"
+      },
+      "positions": {
+        "eco_1": 1,
+        "eco_2": 1,
+        "eco_3": 1,
+        "eco_4": 1,
+        "eco_5": 2,
+        "eco_6": 1,
+        "eco_7": 1,
+        "eco_8": -1,
+        "rep_1": -1,
+        "rep_2": 2,
+        "rep_3": -2,
+        "rep_4": 2,
+        "rep_5": -2,
+        "rep_6": 2,
+        "rep_7": -2,
+        "rep_8": 2
+      },
+      "evidence": {
+        "economy": "Program prihvata tržište uz snažnu državnu/entitetsku kontrolu strateških preduzeća, subvencije i administrativno podizanje minimalne plate u RS.",
+        "representation": "Čvrsta odbrana entitetskih nadležnosti, mehanizama veta i dejtonskog konstitutivnog okvira uz otpor prenosu nadležnosti na nivo BiH."
+      },
       "sources": [
-        { "label": "Programska opredjeljenja SNSD-a, VII Sabor", "date": "dokument 2024; provjereno 23.11.2026.", "url": "https://snsd.org/wp-content/uploads/2024/04/%D0%A1%D0%9D%D0%A1%D0%94-%D0%9F%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D1%81%D0%BA%D0%B0-%D0%BE%D0%BF%D1%80%D0%B5%D0%B4%D1%98%D0%B5%D1%99%D0%B5%D1%9A%D0%B0-VII-%D0%A1%D0%B0%D0%B1%D0%BE%D1%80-%D0%94%D0%BE%D0%B1%D0%BE%D1%98-30-09-2024.pdf" }
+        {
+          "label": "Istinomjer — SNSD u Vladi RS 2022–2026",
+          "url": "https://istinomjer.ba/predizborna_obecanja/opci-izbori/2022-2026/vlada-rs/snsd/"
+        },
+        {
+          "label": "Programska opredjeljenja SNSD-a (VII Sabor, 2024)",
+          "url": "https://snsd.org/wp-content/uploads/2024/04/%D0%A1%D0%9D%D0%A1%D0%94-%D0%9F%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D1%81%D0%BA%D0%B0-%D0%BE%D0%BF%D1%80%D0%B5%D0%B4%D1%98%D0%B5%D1%99%D0%B5%D1%9A%D0%B0-VII-%D0%A1%D0%B0%D0%B1%D0%BE%D1%80-%D0%94%D0%BE%D0%B1%D0%BE%D1%98-30-09-2024.pdf"
+        }
       ]
     },
     {
       "name": "Ujedinjena Srpska",
       "shortName": "US",
-      "x": 1.0,
-      "y": -1.0,
-      "basis": "Program jasno podržava slobodnu tržišnu privredu i manju ulogu države u privredi. Za osu političkog predstavljanja dostupan program ne daje dovoljno razrađenih detalja; taj dio tačke je niske pouzdanosti i treba ga provjeriti dodatnim izvorima.",
-      "confidence": "Ograničena pokrivenost: ekonomski položaj je jasniji od položaja na osi predstavljanja.",
+      "role2022_2026": "government",
+      "x": 0.25,
+      "y": 0.86,
+      "coverage": 0.94,
+      "confidence": "high",
+      "istinomjer": {
+        "trackedInExecutive2022_2026": true,
+        "levels": [
+          {
+            "level": "Vijeće ministara BiH",
+            "trackedPromises": 1
+          },
+          {
+            "level": "Vlada RS",
+            "trackedPromises": 22
+          }
+        ],
+        "summary": "Dostavljeni sažetak navodi praćene obaveze na nivou BiH i RS. Brojevi ispunjenih obećanja za cijelu Vladu RS prikazani su odvojeno.",
+        "url": "https://istinomjer.ba/predizborna_obecanja/opci-izbori/2022-2026/vlada-rs/ujedinjena-srpska/"
+      },
+      "positions": {
+        "eco_1": 1,
+        "eco_2": 2,
+        "eco_3": 0,
+        "eco_4": 2,
+        "eco_5": 1,
+        "eco_6": 1,
+        "eco_7": 0,
+        "eco_8": 1,
+        "rep_1": -1,
+        "rep_2": 2,
+        "rep_3": -2,
+        "rep_4": 2,
+        "rep_5": -2,
+        "rep_6": 2,
+        "rep_7": -1,
+        "rep_8": null
+      },
+      "evidence": {
+        "economy": "Statut podržava privatno vlasništvo i tržišnu ekonomiju uz izuzetke za strateške oblasti; većina praćenih obećanja u Vladi RS bila je iz ekonomije.",
+        "representation": "Naglašavaju zaštitu interesa srpskog naroda, ustavnih nadležnosti RS i entitetskih mehanizama odlučivanja."
+      },
       "sources": [
-        { "label": "Program Ujedinjene Srpske", "date": "provjereno 23.11.2026.", "url": "https://www.ujedinjenasrpska.rs/program-ujedinjene-srpske/" }
+        {
+          "label": "Istinomjer — Ujedinjena Srpska u Vladi RS 2022–2026",
+          "url": "https://istinomjer.ba/predizborna_obecanja/opci-izbori/2022-2026/vlada-rs/ujedinjena-srpska/"
+        },
+        {
+          "label": "Statut Ujedinjene Srpske",
+          "url": "https://www.ujedinjenasrpska.rs/statut-ujedinjene-srpske/"
+        }
+      ]
+    },
+    {
+      "name": "Stranka demokratske akcije",
+      "shortName": "SDA",
+      "role2022_2026": "opposition",
+      "x": -0.31,
+      "y": -0.5,
+      "coverage": 1.0,
+      "confidence": "high",
+      "istinomjer": {
+        "trackedInExecutive2022_2026": false,
+        "levels": [],
+        "previousMandate2018_2022": "VM BiH: 89 praćenih obećanja; Vlada KS: dio 260 mjera.",
+        "summary": "Opozicija na državnom i federalnom nivou u mandatu 2022–2026; posljednji izvršni monitoring na državnom nivou odnosi se na mandat 2018–2022.",
+        "url": "https://istinomjer.ba/predizborna_obecanja/opci-izbori/2018-2022/"
+      },
+      "positions": {
+        "eco_1": 2,
+        "eco_2": 1,
+        "eco_3": 1,
+        "eco_4": 1,
+        "eco_5": 2,
+        "eco_6": 0,
+        "eco_7": 1,
+        "eco_8": -1,
+        "rep_1": 2,
+        "rep_2": 1,
+        "rep_3": 2,
+        "rep_4": 0,
+        "rep_5": 2,
+        "rep_6": -1,
+        "rep_7": 0,
+        "rep_8": -2
+      },
+      "evidence": {
+        "economy": "Platforma 2026 spaja ciljano poresko rasterećenje s javnim razvojnim projektima, zaštitom strateških javnih preduzeća i podrškom domaćoj privredi.",
+        "representation": "Traže provedbu presuda ESLJP, jačanje države i smanjenje blokada Doma naroda, uz očuvanje proporcionalne zastupljenosti naroda."
+      },
+      "sources": [
+        {
+          "label": "Izborna platforma SDA 2026",
+          "url": "https://sda.ba/documents/platforma-sda-2026.pdf"
+        },
+        {
+          "label": "Istinomjer — Mandat 2018–2022",
+          "url": "https://istinomjer.ba/predizborna_obecanja/opci-izbori/2018-2022/"
+        }
+      ]
+    },
+    {
+      "name": "Demokratska fronta",
+      "shortName": "DF",
+      "role2022_2026": "opposition",
+      "x": -0.44,
+      "y": -1.0,
+      "coverage": 1.0,
+      "confidence": "high",
+      "istinomjer": {
+        "trackedInExecutive2022_2026": false,
+        "levels": [],
+        "previousMandate2018_2022": "VM BiH: 87 praćenih obećanja; Vlada KS: dio 260 mjera.",
+        "summary": "U mandatu 2022–2026 opozicija na državnom i federalnom nivou (aktivni u PSBiH); posljednji izvršni monitoring na nivou BiH odnosi se na 2018–2022.",
+        "url": "https://istinomjer.ba/predizborna_obecanja/opci-izbori/2018-2022/"
+      },
+      "positions": {
+        "eco_1": 2,
+        "eco_2": 1,
+        "eco_3": 2,
+        "eco_4": 1,
+        "eco_5": 2,
+        "eco_6": 0,
+        "eco_7": 2,
+        "eco_8": -1,
+        "rep_1": 2,
+        "rep_2": -2,
+        "rep_3": 2,
+        "rep_4": -2,
+        "rep_5": 2,
+        "rep_6": -2,
+        "rep_7": 2,
+        "rep_8": -2
+      },
+      "evidence": {
+        "economy": "Podržavaju socijalnu zaštitu, javne usluge i radnička prava uz poticaj domaćem poduzetništvu.",
+        "representation": "Najdosljedniji zagovornici čistog građanskog modela bez etničkih kvota i etničkih izbornih jedinica."
+      },
+      "sources": [
+        {
+          "label": "Izborni program DF–GS (arhiva Istinomjer)",
+          "url": "https://istinomjer.ba/app/uploads/2020/04/df-gs-izborni-program-2018-final.pdf"
+        },
+        {
+          "label": "Istinomjer — Mandat 2018–2022",
+          "url": "https://istinomjer.ba/predizborna_obecanja/opci-izbori/2018-2022/"
+        }
+      ]
+    },
+    {
+      "name": "Partija demokratskog progresa",
+      "shortName": "PDP",
+      "role2022_2026": "opposition",
+      "x": 0.38,
+      "y": 0.43,
+      "coverage": 0.94,
+      "confidence": "high",
+      "istinomjer": {
+        "trackedInExecutive2022_2026": false,
+        "levels": [],
+        "summary": "Opozicija na nivou BiH i RS u mandatu 2022–2026; praćeni kroz parlamentarni rad (PSBiH/NSRS) i ocjene izjava.",
+        "url": "https://istinomjer.ba/treca-godina-mandata-psbih-fokus-na-budzetu-i-reformama-u-pravosudju-i-sigurnosnom-sektoru/"
+      },
+      "positions": {
+        "eco_1": 1,
+        "eco_2": 2,
+        "eco_3": 0,
+        "eco_4": 2,
+        "eco_5": 0,
+        "eco_6": 2,
+        "eco_7": 1,
+        "eco_8": 2,
+        "rep_1": 0,
+        "rep_2": 2,
+        "rep_3": -1,
+        "rep_4": 1,
+        "rep_5": -1,
+        "rep_6": 2,
+        "rep_7": 1,
+        "rep_8": null
+      },
+      "evidence": {
+        "economy": "Program obnove RS naglašava tržišnu ekonomiju, poresko rasterećenje, lakše poslovanje i smanjenje netransparentnih subvencija.",
+        "representation": "Čuvaju ustavni položaj RS i dejtonski okvir, ali s naglaskom na EU put, depolitizaciju institucija i umjereniji ton u odnosu na vlast u RS."
+      },
+      "sources": [
+        {
+          "label": "Program obnove RS — PDP",
+          "url": "https://www.pdp.rs.ba/program-obnove"
+        },
+        {
+          "label": "Istinomjer — Treća godina mandata PSBiH",
+          "url": "https://istinomjer.ba/treca-godina-mandata-psbih-fokus-na-budzetu-i-reformama-u-pravosudju-i-sigurnosnom-sektoru/"
+        }
+      ]
+    },
+    {
+      "name": "Srpska demokratska stranka",
+      "shortName": "SDS",
+      "role2022_2026": "opposition",
+      "x": -0.25,
+      "y": 0.71,
+      "coverage": 0.94,
+      "confidence": "high",
+      "istinomjer": {
+        "trackedInExecutive2022_2026": false,
+        "levels": [],
+        "summary": "Opozicija na nivou BiH i RS u mandatu 2022–2026; bez izvršnog monitoringa obećanja na entitetskom/državnom nivou.",
+        "url": "https://istinomjer.ba/"
+      },
+      "positions": {
+        "eco_1": 1,
+        "eco_2": 1,
+        "eco_3": 1,
+        "eco_4": 1,
+        "eco_5": 2,
+        "eco_6": 0,
+        "eco_7": 1,
+        "eco_8": -1,
+        "rep_1": -1,
+        "rep_2": 2,
+        "rep_3": -2,
+        "rep_4": 2,
+        "rep_5": -1,
+        "rep_6": 2,
+        "rep_7": 0,
+        "rep_8": null
+      },
+      "evidence": {
+        "economy": "Program „Realna ekonomija“ podržava realni sektor i privatna ulaganja, ali uz izričito javno vlasništvo strateških resursa i državnu podršku privredi.",
+        "representation": "Čvrsto zastupaju očuvanje ustavne pozicije RS, konstitutivnosti i zaštitnih mehanizama odlučivanja."
+      },
+      "sources": [
+        {
+          "label": "Realna ekonomija — SDS",
+          "url": "https://www.sds.rs/realna-ekonomija/"
+        }
       ]
     }
   ]

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import homeData from "../data/home.json";
 import educationData from "../data/education.json";
 import promiseData from "../data/promises.json";
@@ -8,6 +8,7 @@ import HomePage from "./pages/HomePage.jsx";
 import EducationPage from "./pages/EducationPage.jsx";
 import PromiseTrackerPage from "./pages/PromiseTrackerPage.jsx";
 import PoliticalCompassPage from "./pages/PoliticalCompassPage.jsx";
+import { LanguageContext, localizeData, translate } from "./i18n/language.jsx";
 
 const pages = [
   { id: "home", label: "Početna" },
@@ -16,32 +17,67 @@ const pages = [
   { id: "tracker", label: "Praćenje obećanja" },
 ];
 
+function savedLanguage() {
+  try {
+    return localStorage.getItem("better-citizen-language") === "eng" ? "eng" : "bos";
+  } catch {
+    return "bos";
+  }
+}
+
 export default function App() {
   const [activePage, setActivePage] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [language, setLanguage] = useState(savedLanguage);
+  const t = (text, values) => translate(text, language, values);
+
+  const data = useMemo(() => ({
+    home: localizeData(homeData, language),
+    education: localizeData(educationData, language),
+    promises: localizeData(promiseData, language),
+    quiz: localizeData(quizData, language),
+  }), [language]);
+
+  useEffect(() => {
+    document.documentElement.lang = language === "eng" ? "en" : "bs";
+    document.title = language === "eng"
+      ? "Better Citizen — learn, compare, decide independently"
+      : "Bolji Građanin — razumij, uporedi, odluči samostalno";
+    const description = document.querySelector('meta[name="description"]');
+    if (description) description.content = language === "eng"
+      ? "A student guide to elections, public promises and political positions in Bosnia and Herzegovina."
+      : "Studentski projekat za upoznavanje izbora, javnih obećanja i političkih stavova u Bosni i Hercegovini.";
+    try {
+      localStorage.setItem("better-citizen-language", language);
+    } catch {
+      // The switch still works when browser storage is unavailable.
+    }
+  }, [language]);
 
   return (
-    <div className="min-h-screen bg-[#f8f8f5] text-[#1d2b3a]">
-      <a className="skip-link" href="#main-content">Preskoči na sadržaj</a>
-      <Header pages={pages} activePage={activePage} onNavigate={setActivePage} menuOpen={menuOpen} onMenuChange={setMenuOpen} />
-      <main id="main-content">
-        <section hidden={activePage !== "home"} aria-labelledby="home-title">
-          <HomePage data={homeData} onNavigate={setActivePage} />
-        </section>
-        <section hidden={activePage !== "education"} aria-labelledby="education-title">
-          <EducationPage data={educationData} />
-        </section>
-        <section hidden={activePage !== "quiz"} aria-labelledby="quiz-title">
-          <PoliticalCompassPage data={quizData} trackerData={promiseData.partyComparison} />
-        </section>
-        <section hidden={activePage !== "tracker"} aria-labelledby="tracker-title">
-          <PromiseTrackerPage data={promiseData} />
-        </section>
-      </main>
-      <footer className="flex flex-col gap-2 border-t border-[#dfe3e8] px-6 py-5 text-sm text-[#536272] sm:flex-row sm:justify-between sm:px-[7vw]">
-        <span>Za učenje i informisano odlučivanje.</span>
-        <span>Nezavisan studentski projekat · nije izborni organ</span>
-      </footer>
-    </div>
+    <LanguageContext.Provider value={{ language, setLanguage, t }}>
+      <div className="min-h-screen bg-[#f8f8f5] text-[#1d2b3a]">
+        <a className="skip-link" href="#main-content">{t("Preskoči na sadržaj")}</a>
+        <Header pages={pages} activePage={activePage} onNavigate={setActivePage} menuOpen={menuOpen} onMenuChange={setMenuOpen} />
+        <main id="main-content">
+          <section hidden={activePage !== "home"} aria-labelledby="home-title">
+            <HomePage data={data.home} onNavigate={setActivePage} />
+          </section>
+          <section hidden={activePage !== "education"} aria-labelledby="education-title">
+            <EducationPage data={data.education} />
+          </section>
+          <section hidden={activePage !== "quiz"} aria-labelledby="quiz-title">
+            <PoliticalCompassPage data={data.quiz} />
+          </section>
+          <section hidden={activePage !== "tracker"} aria-labelledby="tracker-title">
+            <PromiseTrackerPage data={data.promises} />
+          </section>
+        </main>
+        <footer className="flex flex-col gap-2 border-t border-[#dfe3e8] px-6 py-5 text-sm text-[#536272] sm:flex-row sm:justify-between sm:px-[7vw]">
+          <span>{t("Za učenje i informisano odlučivanje.")}</span>
+          <span>{t("Nezavisan studentski projekat · nije izborni organ")}</span>
+        </footer>
+      </div>
+    </LanguageContext.Provider>
   );
 }

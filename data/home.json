@@ -1,31 +1,31 @@
 {
-  "checkedDate": "2026-11-23",
+  "checkedDate": "2026-08-26",
   "headlineLead": "Jasnije sagledajmo izbore koji oblikuju",
   "headlineAccent": "naše zajednice.",
   "intro": "Bolji Građanin je studentski projekat koji na jednom mjestu okuplja informacije o izborima, javnim obećanjima i stavovima političkih stranaka. Istražite izvore, provjerite datume i sami donesite zaključak.",
   "cycle": {
-    "label": "POSLJEDNJI IZBORNI CIKLUS",
-    "title": "Potvrđeni rezultati općih izbora",
-    "summary": "Centralna izborna komisija BiH potvrdila je rezultate Općih izbora 2026. godine 3. novembra 2026. Ovdje nije naveden kasniji datum izbora; za aktuelne informacije provjerite obavještenja Komisije.",
+    "label": "IZBORNE INFORMACIJE",
+    "title": "Provjerite objave CIK-a",
+    "summary": "Na stranici Centralne izborne komisije BiH možete pronaći odluke, rokove i uputstva za konkretne izbore. Provjerite najnoviju objavu prije glasanja.",
     "source": "Centralna izborna komisija Bosne i Hercegovine",
-    "sourceDate": "2026-11-03",
-    "url": "https://www.izbori.ba/?CategoryID=183&Id=6246&Lang=3"
+    "sourceDate": "Stranica s aktuelnim objavama",
+    "url": "https://www.izbori.ba/?Lang=3"
   },
   "highlights": [
     {
       "number": "01",
       "title": "Počnite od zvaničnih podataka",
-      "text": "Centralna izborna komisija objavljuje izborne odluke, informacije za birače i potvrđene rezultate.",
-      "source": "CIK BiH — potvrđeni rezultati Općih izbora 2026.",
-      "sourceDate": "2026-11-03",
-      "url": "https://www.izbori.ba/?CategoryID=183&Id=6246&Lang=3"
+      "text": "Centralna izborna komisija objavljuje izborne odluke, informacije za birače i rezultate.",
+      "source": "CIK BiH",
+      "sourceDate": "Pregled stranice 26.08.2026.",
+      "url": "https://www.izbori.ba/?Lang=3"
     },
     {
       "number": "02",
-      "title": "Uporedite zvanične podatke i nezavisno posmatranje",
-      "text": "OSCE/ODIHR je objavio preliminarni izvještaj nakon Općih izbora 2026. Njihova zapažanja nude nezavisnu perspektivu uz zvanične rezultate.",
-      "source": "OSCE/ODIHR — preliminarni nalazi, Opći izbori 2026.",
-      "sourceDate": "2026-10-05",
+      "title": "Pročitajte izvještaje posmatrača",
+      "text": "OSCE/ODIHR objavljuje izvještaje o posmatranju izbora u BiH. Uporedite ih sa zvaničnim izbornim podacima.",
+      "source": "OSCE/ODIHR — izbori u BiH",
+      "sourceDate": "Pregled stranice 26.08.2026.",
       "url": "https://odihr.osce.org/odihr/elections/bih"
     }
   ],
@@ -41,5 +41,5 @@
       "url": "https://odihr.osce.org/odihr/elections/bih"
     }
   ],
-  "projectNote": "Ovo je studentski istraživački projekat. Linkovi i kratki sažeci na ovoj stranici ručno su uneseni i provjereni 23. novembra 2026. Ostali odjeljci bit će dodavani kroz manje uzorke s navedenim izvorima. Nepotvrđeni ili nejasni podaci bit će tako i označeni, bez nagađanja."
+  "projectNote": "Studentski projekat. Sažeci su ručno uneseni; za aktuelne rokove i pravila otvorite izvorne objave CIK-a."
 }

@@ -60,3 +60,6 @@ button:focus-visible {
   border-radius: 9999px;
   background-color: #173f73;
 }
+
+.chart-party:focus-visible { outline: none; }
+.chart-party:focus-visible circle:last-of-type { stroke: #d09b00; stroke-width: 3px; }
