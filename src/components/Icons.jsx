@@ -12,10 +12,3 @@ export function ArrowIcon({ direction = "external", className = "h-4 w-4" }) {
   );
 }
 
-export function CheckIcon() {
-  return (
-    <svg className="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="m4 10 4 4 8-9" />
-    </svg>
-  );
-}

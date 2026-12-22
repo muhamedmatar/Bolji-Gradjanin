@@ -2,13 +2,6 @@
   "version": "2.0",
   "checkedDate": "2026-12-22",
   "methodNote": "Projektne procjene odgovora na 16 pitanja izvedene su iz dostavljenih programskih sažetaka i navedenih izvora. To nisu zvanični odgovori stranaka. Izvori nisu povezani s pojedinačnim ocjenama pa kodiranje treba dodatno provjeriti. Istinomjerovi rezultati institucija prikazuju se odvojeno od političkog podudaranja.",
-  "scoring": {
-    "axisFormula": "sum(weight * answer * direction) / sum(weight * 2)",
-    "matchFormula": "100 * (1 - sum(weight * abs(userAnswer - partyAnswer)) / sum(weight * 4))",
-    "allowImportanceWeight": true,
-    "importanceMultiplier": 2,
-    "skipValue": null
-  },
   "istinomjerContext2022_2026": {
     "sourceUrl": "https://istinomjer.ba/rezultati-monitoringa-ispunjenosti-predizbornih-obecanja-vecina-obecanja-bez-potpune-realizacije/",
     "publishedDate": "2026-09-02",
@@ -204,10 +197,6 @@
       "name": "BH Zeleni",
       "shortName": "BHZ",
       "role2022_2026": "government",
-      "x": -0.67,
-      "y": -0.58,
-      "coverage": 0.75,
-      "confidence": "medium",
       "istinomjer": {
         "trackedInExecutive2022_2026": true,
         "levels": [
@@ -256,10 +245,6 @@
       "name": "HDZ BiH",
       "shortName": "HDZ",
       "role2022_2026": "government",
-      "x": 0.38,
-      "y": 0.81,
-      "coverage": 1.0,
-      "confidence": "high",
       "istinomjer": {
         "trackedInExecutive2022_2026": true,
         "levels": [
@@ -312,10 +297,6 @@
       "name": "Narod i Pravda",
       "shortName": "NiP",
       "role2022_2026": "government",
-      "x": 0.13,
-      "y": -0.44,
-      "coverage": 1.0,
-      "confidence": "high",
       "istinomjer": {
         "trackedInExecutive2022_2026": true,
         "levels": [
@@ -372,10 +353,6 @@
       "name": "Narodni evropski savez",
       "shortName": "NES",
       "role2022_2026": "opposition",
-      "x": 0.25,
-      "y": -0.38,
-      "coverage": 1.0,
-      "confidence": "high",
       "istinomjer": {
         "trackedInExecutive2022_2026": false,
         "levels": [],
@@ -419,10 +396,6 @@
       "name": "Naša stranka",
       "shortName": "NS",
       "role2022_2026": "government",
-      "x": 0.31,
-      "y": -0.88,
-      "coverage": 1.0,
-      "confidence": "high",
       "istinomjer": {
         "trackedInExecutive2022_2026": true,
         "levels": [
@@ -483,10 +456,6 @@
       "name": "SDP BiH",
       "shortName": "SDP",
       "role2022_2026": "government",
-      "x": -0.56,
-      "y": -0.75,
-      "coverage": 1.0,
-      "confidence": "high",
       "istinomjer": {
         "trackedInExecutive2022_2026": true,
         "levels": [
@@ -543,10 +512,6 @@
       "name": "Stranka za Bosnu i Hercegovinu",
       "shortName": "SBiH",
       "role2022_2026": "opposition",
-      "x": -0.13,
-      "y": -0.88,
-      "coverage": 1.0,
-      "confidence": "high",
       "istinomjer": {
         "trackedInExecutive2022_2026": false,
         "levels": [],
@@ -590,10 +555,6 @@
       "name": "SNSD",
       "shortName": "SNSD",
       "role2022_2026": "government",
-      "x": -0.19,
-      "y": 0.94,
-      "coverage": 1.0,
-      "confidence": "high",
       "istinomjer": {
         "trackedInExecutive2022_2026": true,
         "levels": [
@@ -646,10 +607,6 @@
       "name": "Ujedinjena Srpska",
       "shortName": "US",
       "role2022_2026": "government",
-      "x": 0.25,
-      "y": 0.86,
-      "coverage": 0.94,
-      "confidence": "high",
       "istinomjer": {
         "trackedInExecutive2022_2026": true,
         "levels": [
@@ -702,10 +659,6 @@
       "name": "Stranka demokratske akcije",
       "shortName": "SDA",
       "role2022_2026": "opposition",
-      "x": -0.31,
-      "y": -0.5,
-      "coverage": 1.0,
-      "confidence": "high",
       "istinomjer": {
         "trackedInExecutive2022_2026": false,
         "levels": [],
@@ -750,10 +703,6 @@
       "name": "Demokratska fronta",
       "shortName": "DF",
       "role2022_2026": "opposition",
-      "x": -0.44,
-      "y": -1.0,
-      "coverage": 1.0,
-      "confidence": "high",
       "istinomjer": {
         "trackedInExecutive2022_2026": false,
         "levels": [],
@@ -798,10 +747,6 @@
       "name": "Partija demokratskog progresa",
       "shortName": "PDP",
       "role2022_2026": "opposition",
-      "x": 0.38,
-      "y": 0.43,
-      "coverage": 0.94,
-      "confidence": "high",
       "istinomjer": {
         "trackedInExecutive2022_2026": false,
         "levels": [],
@@ -845,10 +790,6 @@
       "name": "Srpska demokratska stranka",
       "shortName": "SDS",
       "role2022_2026": "opposition",
-      "x": -0.25,
-      "y": 0.71,
-      "coverage": 0.94,
-      "confidence": "high",
       "istinomjer": {
         "trackedInExecutive2022_2026": false,
         "levels": [],

@@ -9,7 +9,7 @@ export function translate(text, language, values = {}) {
   return translated.replace(/\{(\w+)\}/g, (match, key) => values[key] ?? match);
 }
 
-// Translate values only. IDs, URLs, counts and party coordinates stay unchanged.
+// Translate text values while keeping IDs, URLs and numbers unchanged.
 export function localizeData(value, language) {
   if (language !== "eng") return value;
   if (Array.isArray(value)) return value.map((item) => localizeData(item, language));
