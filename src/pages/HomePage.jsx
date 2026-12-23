@@ -1,8 +1,9 @@
+import { Link } from "react-router-dom";
 import formatDate from "../utils/formatDate.js";
 import { useLanguage } from "../i18n/language.jsx";
 import { ArrowIcon } from "../components/Icons.jsx";
 
-export default function HomePage({ data, onNavigate }) {
+export default function HomePage({ data }) {
   const { t, language } = useLanguage();
   return (
     <div className="mx-auto max-w-[1280px] px-4 py-8 text-[#162230] sm:px-[6vw] sm:py-14">
@@ -14,12 +15,12 @@ export default function HomePage({ data, onNavigate }) {
           </h1>
           <p className="mt-5 max-w-[65ch] text-base leading-[1.65] text-[#465464] sm:text-[1.0625rem]">{data.intro}</p>
           <div className="mt-7 flex flex-wrap items-center gap-3.5">
-            <button className="inline-flex min-h-12 min-w-[44px] cursor-pointer items-center gap-3 rounded-sm border border-[#173f73] bg-[#173f73] px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-[#102d54] hover:bg-[#102d54]" type="button" onClick={() => onNavigate("education")}>
+            <Link to="/education" className="inline-flex min-h-12 min-w-[44px] cursor-pointer items-center gap-3 rounded-sm border border-[#173f73] bg-[#173f73] px-5 py-3 text-sm font-semibold text-white no-underline transition-colors hover:border-[#102d54] hover:bg-[#102d54]">
               {t("Upoznajte osnove izbora")} <ArrowIcon />
-            </button>
-            <button className="inline-flex min-h-12 min-w-[44px] cursor-pointer items-center gap-2.5 rounded-sm border border-[#9aa4b0] bg-transparent px-4 py-3 text-sm font-semibold text-[#173f73] transition-colors hover:border-[#173f73] hover:bg-[#e7edf5]" type="button" onClick={() => onNavigate("quiz")}>
+            </Link>
+            <Link to="/political-compass" className="inline-flex min-h-12 min-w-[44px] cursor-pointer items-center gap-2.5 rounded-sm border border-[#9aa4b0] bg-transparent px-4 py-3 text-sm font-semibold text-[#173f73] no-underline transition-colors hover:border-[#173f73] hover:bg-[#e7edf5]">
               {t("Saznajte kako radi poređenje")} <ArrowIcon />
-            </button>
+            </Link>
           </div>
           <p className="mt-7 flex max-w-[65ch] items-start gap-2.5 border-l-2 border-[#b88714] pl-3.5 text-base leading-[1.65] text-[#465464]">
             <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-sm border border-[#b88714] font-mono text-xs font-semibold text-[#173f73]" aria-hidden="true">✓</span>

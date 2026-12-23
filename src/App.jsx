@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import homeData from "../data/home.json";
 import educationData from "../data/education.json";
 import promiseData from "../data/promises.json";
@@ -8,13 +9,15 @@ import HomePage from "./pages/HomePage.jsx";
 import EducationPage from "./pages/EducationPage.jsx";
 import PromiseTrackerPage from "./pages/PromiseTrackerPage.jsx";
 import PoliticalCompassPage from "./pages/PoliticalCompassPage.jsx";
+import AiAssistantPage from "./pages/AiAssistantPage.jsx";
 import { LanguageContext, localizeData, translate } from "./i18n/language.jsx";
 
 const pages = [
-  { id: "home", label: "Početna" },
-  { id: "education", label: "Izborno obrazovanje" },
-  { id: "quiz", label: "Politički kompas" },
-  { id: "tracker", label: "Praćenje obećanja" },
+  { id: "home", path: "/", label: "Početna" },
+  { id: "education", path: "/education", label: "Izborno obrazovanje" },
+  { id: "quiz", path: "/political-compass", label: "Politički kompas" },
+  { id: "tracker", path: "/promise-tracker", label: "Praćenje obećanja" },
+  { id: "assistant", path: "/ai-assistant", label: "AI asistent" },
 ];
 
 function savedLanguage() {
@@ -26,7 +29,7 @@ function savedLanguage() {
 }
 
 export default function App() {
-  const [activePage, setActivePage] = useState("home");
+  const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [language, setLanguage] = useState(savedLanguage);
   const t = (text, values) => translate(text, language, values);
@@ -37,6 +40,11 @@ export default function App() {
     promises: localizeData(promiseData, language),
     quiz: localizeData(quizData, language),
   }), [language]);
+
+  useEffect(() => {
+    setMenuOpen(false);
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
 
   useEffect(() => {
     document.documentElement.lang = language === "eng" ? "en" : "bs";
@@ -58,20 +66,16 @@ export default function App() {
     <LanguageContext.Provider value={{ language, setLanguage, t }}>
       <div className="flex min-h-screen flex-col bg-[#f7f6f1] text-[#162230]">
         <a className="skip-link" href="#main-content">{t("Preskoči na sadržaj")}</a>
-        <Header pages={pages} activePage={activePage} onNavigate={setActivePage} menuOpen={menuOpen} onMenuChange={setMenuOpen} />
+        <Header pages={pages} menuOpen={menuOpen} onMenuChange={setMenuOpen} />
         <main id="main-content" className="flex-1">
-          <section hidden={activePage !== "home"} aria-labelledby="home-title">
-            <HomePage data={data.home} onNavigate={setActivePage} />
-          </section>
-          <section hidden={activePage !== "education"} aria-labelledby="education-title">
-            <EducationPage data={data.education} />
-          </section>
-          <section hidden={activePage !== "quiz"} aria-labelledby="quiz-title">
-            <PoliticalCompassPage data={data.quiz} />
-          </section>
-          <section hidden={activePage !== "tracker"} aria-labelledby="tracker-title">
-            <PromiseTrackerPage data={data.promises} />
-          </section>
+          <Routes>
+            <Route path="/" element={<section aria-labelledby="home-title"><HomePage data={data.home} /></section>} />
+            <Route path="/education" element={<section aria-labelledby="education-title"><EducationPage data={data.education} /></section>} />
+            <Route path="/political-compass" element={<section aria-labelledby="quiz-title"><PoliticalCompassPage data={data.quiz} /></section>} />
+            <Route path="/promise-tracker" element={<section aria-labelledby="tracker-title"><PromiseTrackerPage data={data.promises} /></section>} />
+            <Route path="/ai-assistant" element={<section aria-labelledby="assistant-title"><AiAssistantPage /></section>} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
         </main>
         <footer className="border-t border-[#d6d3c9] bg-[#f7f6f1]">
           <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-2 px-4 py-7 text-sm text-[#465464] sm:flex-row sm:items-center sm:justify-between sm:px-[6vw]">
