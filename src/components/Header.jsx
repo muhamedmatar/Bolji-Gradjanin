@@ -9,49 +9,84 @@ export default function Header({ pages, activePage, onNavigate, menuOpen, onMenu
   }
 
   return (
-    <header className="relative flex min-h-[76px] items-center justify-between gap-2 border-b border-[#dfe3e8] bg-white px-3 sm:gap-4 sm:px-[5.5vw]">
-      <button className="flex shrink-0 items-center gap-2 border-0 bg-transparent p-0 text-left sm:gap-3" type="button" aria-label={t("Bolji Građanin — početna stranica")} onClick={() => selectPage("home")}>
-        <span className="flex h-8 w-8 items-end gap-[3px] rounded-[5px] bg-[#173f73] p-[6px]" aria-hidden="true">
-          <i className="h-2 w-1 rounded bg-white" />
-          <i className="h-4 w-1 rounded bg-white" />
-          <i className="h-3 w-1 rounded bg-white" />
-        </span>
-        <span className="grid gap-0.5">
-          <strong className="text-[15px] font-extrabold tracking-tight">{t("Bolji Građanin")}</strong>
-          <small className="hidden text-[9px] font-bold tracking-[0.14em] text-[#526171] sm:block">{t("BOSNA I HERCEGOVINA")}</small>
-        </span>
-      </button>
+    <header className="sticky top-0 z-30 border-b border-[#d6d3c9] bg-[#f7f6f1]">
+      <div className="relative mx-auto flex min-h-[72px] max-w-[1280px] items-center justify-between gap-2 px-3.5 sm:gap-4 sm:px-[6vw]">
+        <button
+          className="group flex min-h-11 min-w-11 shrink-0 items-center gap-2.5 border-0 bg-transparent py-1.5 pr-1 text-left sm:gap-3"
+          type="button"
+          aria-label={t("Bolji Građanin — početna stranica")}
+          onClick={() => selectPage("home")}
+        >
+          <span className="flex h-8 w-8 shrink-0 items-end justify-center gap-[3px] rounded-[3px] border border-[#102d54] bg-[#173f73] p-[6px] transition-colors group-hover:bg-[#102d54]" aria-hidden="true">
+            <i className="h-2 w-1 bg-[#f7f6f1]" />
+            <i className="h-4 w-1 bg-[#f7f6f1]" />
+            <i className="h-3 w-1 bg-[#f7f6f1]" />
+          </span>
+          <span className="grid gap-0.5">
+            <strong className="font-display text-[16px] font-bold leading-tight tracking-[-0.015em] text-[#162230] sm:text-[17px]">{t("Bolji Građanin")}</strong>
+            <small className="hidden font-mono text-[10px] font-medium tracking-[0.14em] text-[#465464] sm:block">{t("BOSNA I HERCEGOVINA")}</small>
+          </span>
+        </button>
 
-      <button type="button"
-        className="order-1 flex min-h-11 items-center gap-2 rounded-md border border-[#b8c3d0] bg-white px-3 text-sm font-semibold text-[#173f73] lg:hidden"
-        aria-expanded={menuOpen} aria-controls="primary-navigation"
-        aria-label={t(menuOpen ? "Zatvori navigacijski meni" : "Otvori navigacijski meni")}
-        onClick={() => onMenuChange(!menuOpen)}>
-        <span className="relative block h-3 w-[17px] border-y-2 border-current" aria-hidden="true">
-          <span className="absolute left-0 top-[3px] w-full border-t-2 border-current" />
-        </span>
-        <span className="hidden sm:inline">{t(menuOpen ? "Zatvori" : "Meni")}</span>
-      </button>
+        <button
+          type="button"
+          className="order-1 ml-auto flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-sm border border-[#9aa4b0] bg-[#ffffff] px-2.5 text-sm font-semibold text-[#162230] transition-colors hover:border-[#173f73] hover:bg-[#e7edf5] hover:text-[#173f73] lg:hidden"
+          aria-expanded={menuOpen}
+          aria-controls="primary-navigation"
+          aria-label={t(menuOpen ? "Zatvori navigacijski meni" : "Otvori navigacijski meni")}
+          onClick={() => onMenuChange(!menuOpen)}
+        >
+          <span className="relative block h-3 w-[17px] border-y-2 border-current" aria-hidden="true">
+            <span className="absolute left-0 top-[3px] w-full border-t-2 border-current" />
+          </span>
+          <span className="hidden sm:inline">{t(menuOpen ? "Zatvori" : "Meni")}</span>
+        </button>
 
-      <nav id="primary-navigation" aria-label={t("Glavna navigacija")}
-        className={`${menuOpen ? "grid" : "hidden"} absolute left-4 right-4 top-[68px] z-10 gap-1 rounded-lg border border-[#d3dce8] bg-white p-2 shadow-lg lg:static lg:flex lg:flex-1 lg:justify-center lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none`}>
-        {pages.map((page) => (
-          <button key={page.id} type="button"
-            className={`min-h-11 rounded-md border-0 px-4 py-3 text-left text-sm font-semibold ${activePage === page.id ? "bg-[#143c70] text-[#e8eef6]" : "bg-transparent text-[#49596b] hover:bg-[#e8eef6] hover:text-[#143c70]"}`}
-            aria-current={activePage === page.id ? "page" : undefined} onClick={() => selectPage(page.id)}>
-            {t(page.label)}
-          </button>
-        ))}
-      </nav>
+        <nav
+          id="primary-navigation"
+          aria-label={t("Glavna navigacija")}
+          className={`${menuOpen ? "grid" : "hidden"} absolute left-0 right-0 top-full z-30 gap-1 border-b border-[#9aa4b0] bg-[#faf9f5] px-4 py-3 lg:static lg:flex lg:flex-1 lg:items-center lg:justify-center lg:gap-1 lg:border-0 lg:bg-transparent lg:p-0`}
+        >
+          {pages.map((page) => (
+            <button
+              key={page.id}
+              type="button"
+              className={`min-h-11 min-w-11 rounded-sm border-0 px-3.5 py-2.5 text-left text-sm font-semibold transition-colors lg:text-center xl:px-4 ${
+                activePage === page.id
+                  ? "bg-[#173f73] text-[#f7f6f1]"
+                  : "bg-transparent text-[#465464] hover:bg-[#efede4] hover:text-[#162230]"
+              }`}
+              aria-current={activePage === page.id ? "page" : undefined}
+              onClick={() => selectPage(page.id)}
+            >
+              {t(page.label)}
+            </button>
+          ))}
+        </nav>
 
-      <div className="order-2 flex shrink-0 rounded-md border border-[#b8c3d0] p-0.5" role="group" aria-label={language === "eng" ? "Language" : "Jezik"}>
-        {[["eng", "ENG", "English"], ["bos", "BOS", "Bosanski"]].map(([id, label, name]) => (
-          <button key={id} type="button" lang={id === "eng" ? "en" : "bs"} aria-label={name}
-            aria-pressed={language === id} onClick={() => setLanguage(id)}
-            className={`min-h-11 rounded px-2 text-xs font-bold ${language === id ? "bg-[#143c70] text-white" : "bg-white text-[#173f73] hover:bg-[#e8eef6]"}`}>
-            {label}
-          </button>
-        ))}
+        <div
+          className="order-2 flex shrink-0 divide-x divide-[#9aa4b0] overflow-hidden rounded-sm border border-[#9aa4b0] bg-[#ffffff]"
+          role="group"
+          aria-label={language === "eng" ? "Language" : "Jezik"}
+        >
+          {[["eng", "ENG", "English"], ["bos", "BOS", "Bosanski"]].map(([id, label, name]) => (
+            <button
+              key={id}
+              type="button"
+              lang={id === "eng" ? "en" : "bs"}
+              aria-label={name}
+              aria-pressed={language === id}
+              onClick={() => setLanguage(id)}
+              className={`font-mono min-h-11 min-w-11 px-2.5 text-xs font-semibold tracking-wider transition-colors ${
+                language === id
+                  ? "bg-[#173f73] text-[#f7f6f1]"
+                  : "bg-[#ffffff] text-[#173f73] hover:bg-[#e7edf5]"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
       </div>
     </header>
   );

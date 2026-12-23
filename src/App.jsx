@@ -56,10 +56,10 @@ export default function App() {
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, t }}>
-      <div className="min-h-screen bg-[#f8f8f5] text-[#1d2b3a]">
+      <div className="flex min-h-screen flex-col bg-[#f7f6f1] text-[#162230]">
         <a className="skip-link" href="#main-content">{t("Preskoči na sadržaj")}</a>
         <Header pages={pages} activePage={activePage} onNavigate={setActivePage} menuOpen={menuOpen} onMenuChange={setMenuOpen} />
-        <main id="main-content">
+        <main id="main-content" className="flex-1">
           <section hidden={activePage !== "home"} aria-labelledby="home-title">
             <HomePage data={data.home} onNavigate={setActivePage} />
           </section>
@@ -73,9 +73,11 @@ export default function App() {
             <PromiseTrackerPage data={data.promises} />
           </section>
         </main>
-        <footer className="flex flex-col gap-2 border-t border-[#dfe3e8] px-6 py-5 text-sm text-[#536272] sm:flex-row sm:justify-between sm:px-[7vw]">
-          <span>{t("Za učenje i informisano odlučivanje.")}</span>
-          <span>{t("Nezavisan studentski projekat · nije izborni organ")}</span>
+        <footer className="border-t border-[#d6d3c9] bg-[#f7f6f1]">
+          <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-2 px-4 py-7 text-sm text-[#465464] sm:flex-row sm:items-center sm:justify-between sm:px-[6vw]">
+            <span className="font-medium text-[#162230]">{t("Za učenje i informisano odlučivanje.")}</span>
+            <span className="font-mono text-xs text-[#465464]">{t("Nezavisan studentski projekat · nije izborni organ")}</span>
+          </div>
         </footer>
       </div>
     </LanguageContext.Provider>
