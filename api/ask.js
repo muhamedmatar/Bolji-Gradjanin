@@ -47,6 +47,12 @@ function isRateLimitError(error) {
   return false;
 }
 
+function logDevelopmentError(message, details) {
+  if (process.env.NODE_ENV === "development" || process.env.VERCEL_ENV === "development") {
+    console.error(message, details);
+  }
+}
+
 export default async function handler(req, res) {
   if (req?.method !== "POST") {
     if (typeof res.setHeader === "function") {
@@ -113,6 +119,10 @@ export default async function handler(req, res) {
       : "";
 
   if (!apiKey || !govStoreName) {
+    logDevelopmentError("[ask] AI service is not configured", {
+      hasApiKey: Boolean(apiKey),
+      hasStoreName: Boolean(govStoreName),
+    });
     return sendJson(res, 500, {
       error: "AI service is not configured on the server.",
     });
@@ -137,6 +147,12 @@ export default async function handler(req, res) {
 
     return sendJson(res, 200, { answer: response?.text ?? "" });
   } catch (error) {
+    logDevelopmentError("[ask] Gemini request failed", {
+        status: error?.status ?? error?.statusCode ?? error?.code ?? error?.error?.code ?? "unknown",
+        type: error?.name ?? "Error",
+        cause: error?.cause?.code ?? error?.cause?.name ?? "unknown",
+        fetchFailed: /fetch failed/i.test(String(error?.message ?? "")),
+    });
     if (isRateLimitError(error)) {
       return sendJson(res, 429, {
         error: "Too many requests. Please wait a moment and try again.",

@@ -30,6 +30,7 @@ function savedLanguage() {
 
 export default function App() {
   const location = useLocation();
+  const isAssistantPage = location.pathname === "/ai-assistant";
   const [menuOpen, setMenuOpen] = useState(false);
   const [language, setLanguage] = useState(savedLanguage);
   const t = (text, values) => translate(text, language, values);
@@ -43,7 +44,7 @@ export default function App() {
 
   useEffect(() => {
     setMenuOpen(false);
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [location.pathname]);
 
   useEffect(() => {
@@ -64,25 +65,43 @@ export default function App() {
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, t }}>
-      <div className="flex min-h-screen flex-col bg-[#f7f6f1] text-[#162230]">
+      <div
+        className={
+          isAssistantPage
+            ? "flex h-dvh flex-col overflow-hidden bg-[#f7f6f1] text-[#162230]"
+            : "flex min-h-screen flex-col bg-[#f7f6f1] text-[#162230]"
+        }
+      >
         <a className="skip-link" href="#main-content">{t("Preskoči na sadržaj")}</a>
         <Header pages={pages} menuOpen={menuOpen} onMenuChange={setMenuOpen} />
-        <main id="main-content" className="flex-1">
+        <main
+          id="main-content"
+          className={isAssistantPage ? "flex min-h-0 flex-1 flex-col overflow-hidden" : "flex-1"}
+        >
           <Routes>
             <Route path="/" element={<section aria-labelledby="home-title"><HomePage data={data.home} /></section>} />
             <Route path="/education" element={<section aria-labelledby="education-title"><EducationPage data={data.education} /></section>} />
             <Route path="/political-compass" element={<section aria-labelledby="quiz-title"><PoliticalCompassPage data={data.quiz} /></section>} />
             <Route path="/promise-tracker" element={<section aria-labelledby="tracker-title"><PromiseTrackerPage data={data.promises} /></section>} />
-            <Route path="/ai-assistant" element={<section aria-labelledby="assistant-title"><AiAssistantPage /></section>} />
+            <Route
+              path="/ai-assistant"
+              element={
+                <section aria-labelledby="assistant-title" className="flex min-h-0 flex-1 flex-col overflow-hidden">
+                  <AiAssistantPage />
+                </section>
+              }
+            />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
-        <footer className="border-t border-[#d6d3c9] bg-[#f7f6f1]">
-          <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-2 px-4 py-7 text-sm text-[#465464] sm:flex-row sm:items-center sm:justify-between sm:px-[6vw]">
-            <span className="font-medium text-[#162230]">{t("Za učenje i informisano odlučivanje.")}</span>
-            <span className="font-mono text-xs text-[#465464]">{t("Nezavisan studentski projekat · nije izborni organ")}</span>
-          </div>
-        </footer>
+        {!isAssistantPage && (
+          <footer className="border-t border-[#d6d3c9] bg-[#f7f6f1]">
+            <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-2 px-4 py-7 text-sm text-[#465464] sm:flex-row sm:items-center sm:justify-between sm:px-[6vw]">
+              <span className="font-medium text-[#162230]">{t("Za učenje i informisano odlučivanje.")}</span>
+              <span className="font-mono text-xs text-[#465464]">{t("Nezavisan studentski projekat · nije izborni organ")}</span>
+            </div>
+          </footer>
+        )}
       </div>
     </LanguageContext.Provider>
   );
