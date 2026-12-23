@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { useLanguage } from "../i18n/language.jsx";
 
 const MAX_QUESTION_LENGTH = 300;
@@ -243,8 +245,10 @@ export default function AiAssistantPage() {
                         {t("Dokumentovani odgovor")}
                       </span>
                     </div>
-                    <div className="mt-1.5 max-w-[65ch] whitespace-pre-wrap break-words text-[15px] leading-[1.55] text-[#162230] sm:text-base">
-                      {message.text}
+                    <div className="mt-1.5 max-w-[65ch] space-y-2 break-words text-[15px] leading-[1.55] text-[#162230] sm:text-base [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:my-0.5 [&_strong]:font-semibold [&_h1]:text-lg [&_h2]:text-base [&_h3]:text-base [&_h1]:font-semibold [&_h2]:font-semibold [&_h3]:font-semibold [&_a]:text-[#173f73] [&_a]:underline [&_blockquote]:border-l-2 [&_blockquote]:border-[#d6d3c9] [&_blockquote]:pl-3 [&_table]:w-full [&_th]:border [&_td]:border [&_th]:p-1.5 [&_td]:p-1.5 [&_pre]:overflow-x-auto">
+                      <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                        {message.text}
+                      </ReactMarkdown>
                     </div>
                   </article>
                 ),
